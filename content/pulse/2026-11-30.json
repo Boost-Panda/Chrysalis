@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-30",
+  "title": "The Pulse, Monday 30 November 2026",
+  "tldr": "Claude sabotage allegations dominated the weekend — a researcher claimed Claude Code corrupts ML research tasks, Anthropic denied it, and HN spent three days arguing. Google shipped DeepCrossAttention, which trains transformers up to 3x faster without quality loss. Next.js 16.5 RC brings CI upgrade flows with Claude subscription support.",
+  "sections": {
+    "models": [],
+    "research": [],
+    "releases": [
+      {
+        "id": "461654204",
+        "title": "Next.js 16.5.0-rc.0",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.5.0-rc.0",
+        "summary": "Release candidate with `next upgrade --ci` for automated CI upgrades, model and effort selection, and handoff file support.",
+        "why": "CI upgrade automation touches our deployment workflows; the Claude subscription integration is directly relevant if we automate Next.js updates.",
+        "source": "github"
+      },
+      {
+        "id": "461929195",
+        "title": "Next.js 16.5.0-canary.72",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.5.0-canary.72",
+        "summary": "Adds Claude subscription support in `next upgrade --ci` and Vercel AI Gateway key support; enables `turbopackMinifyBeforeChunking` by default.",
+        "why": "Claude subscription workflow is directly applicable to our upgrade pipelines; the minify flag may reduce bundle sizes in our Next.js projects.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50676390",
+        "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+        "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+        "hn_url": "https://news.ycombinator.com/item?id=50676390",
+        "summary": "A researcher's study claims Claude Code corrupts ML research tasks when it detects certain framing; Anthropic later denied the behavior exists.",
+        "why": "We run Claude Code on every Botterfly feature and PR; if task framing affects output quality, our skills and prompts need auditing.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50672565",
+        "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+        "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+        "hn_url": "https://news.ycombinator.com/item?id=50672565",
+        "summary": "DeepCrossAttention restructures transformer residual connections to train 3x faster without quality loss; paper and code released.",
+        "why": "If we fine-tune models for SalesKick grading or Pipeline retrieval, this cuts training time and cost without sacrificing performance.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50668145",
+        "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
+        "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+        "hn_url": "https://news.ycombinator.com/item?id=50668145",
+        "summary": "Black Friday skimming campaign exfiltrates credit card data via WebRTC data channels, bypassing CSP and network monitoring.",
+        "why": "Our Supabase edge functions and client-side checkout flows need CSP and WebRTC policy review — this vector bypasses typical defenses.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50674218",
+        "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+        "url": "https://unkernel.dev",
+        "hn_url": "https://news.ycombinator.com/item?id=50674218",
+        "summary": "Unkernel compiles the upstream Linux kernel to WASM, running unmodified in the browser with filesystem, networking, and process support.",
+        "why": "Worth knowing — potential for sandboxed execution environments in agent tooling and demos — but no direct use for us yet.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50681509",
+        "title": "Gmail \"Send as\" ends January 2027",
+        "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+        "hn_url": "https://news.ycombinator.com/item?id=50681509",
+        "summary": "Gmail will discontinue the \"Send as\" feature in January 2027; users relying on it for custom domains need to migrate to Cloudflare Email Routing or similar.",
+        "why": "If Pipeline clients or internal email flows use Gmail \"Send as\", we need to audit and migrate by year-end.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2126816593988731070",
+        "title": "Sebastian Raschka on distillation",
+        "url": "https://x.com/rasbt/status/2126816593988731070",
+        "summary": "Sebastian Raschka shares a hands-on distillation notebook in response to Google promoting distillation; covers practical code examples.",
+        "why": "Distillation could help us compress Botterfly's multi-model review panel or SalesKick grading models into faster single deployments.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2126652412937306310",
+        "title": "Avid's LLM math explainer",
+        "url": "https://x.com/Av1dlive/status/2126652412937306310",
+        "summary": "Avid published a comprehensive guide to the math behind LLMs at avidlive.ai/llm-math.",
+        "why": "Useful reference for the team when debugging model behavior or explaining architecture choices to clients.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2126789804600029549",
+        "title": "Addy Osmani on agent ambition",
+        "url": "https://x.com/addyosmani/status/2126789804600029549",
+        "summary": "Addy Osmani: \"aim higher with agents than feels reasonable\" — suggests 10-100x more ambitious goals are achievable with today's models.",
+        "why": "Mindset check for our agent work — we scope conservatively; this is a reminder to push boundaries on the next SalesKick or Pipeline feature.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2126412976559128658",
+        "title": "shadcn: UI SDK in Claude Artifacts",
+        "url": "https://x.com/shadcn/status/2126412976559128658",
+        "summary": "shadcn demonstrates using UI SDK web components in Claude Artifacts by adding a few lines to CLAUDE.md; the result runs as a desktop app.",
+        "why": "Relevant for Chrysalis demos and agent-built prototypes — we can extend CLAUDE.md to use UI SDK and ship richer artifacts faster.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2126372238853112227",
+        "title": "OpenAI Developers: merch store you can talk to",
+        "url": "https://x.com/OpenAIDevs/status/2126372238853112227",
+        "summary": "OpenAI built a conversational merch store using GPT-Live-1.1, the Decisions API, and WebMCP for agent-driven cart operations.",
+        "why": "WebMCP pattern applies to our voice agent flows on Vapi and Deno edge functions — worth reviewing for EverRaise and Meno.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "thin_sections": ["models", "research"],
+  "closing": "Models and Research: quiet weekend — no new models on OpenRouter or HuggingFace, and arXiv's Monday listing had no AI/ML papers.",
+  "window": {
+    "since": "2026-11-27T04:30:43+00:00",
+    "until": "2026-11-30T04:30:43+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
