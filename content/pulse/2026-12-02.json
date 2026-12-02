@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-02",
+  "tldr": "Amazon released Ergo, its first open-weight agentic reasoning model with 1.1T total and 55B active parameters. Astral shipped Ty 1.0, a fast Python type checker and language server that feels like a natural next step after Ruff. Hetzner launched an inference API that could be another competitive edge for teams watching their serving costs.",
+  "sections": {
+    "models": [
+      {
+        "id": "amazon/ergo-1.0-20261201",
+        "title": "Amazon Ergo",
+        "url": "https://www.aboutamazon.com/amazon-ergo",
+        "summary": "Amazon's first open-weight model: a 1.1T total, 55B active parameter MoE transformer built for agentic reasoning and software development, with a 1M context window.",
+        "why": "An open-weight frontier model from a major cloud vendor is rare; the MoE architecture could make it cost-effective for agents that need planning and code generation without full GPT-6-class budgets."
+      },
+      {
+        "id": "scaledown/toolcall-20261201",
+        "title": "ScaleDown: Toolcall (free)",
+        "url": "https://openrouter.ai/scaledown/toolcall",
+        "summary": "A constrained decoding model that only outputs tool calls in the format you supply, never freeform text; 1M context, zero cost on OpenRouter.",
+        "why": "A free, constrained model removes the prompt-engineering overhead for simple tool routing in agents and eliminates the hallucination risk when you just need a structured function call."
+      },
+      {
+        "id": "qwen-audio-3.1-tts-plus",
+        "title": "Qwen-Audio-3.1-TTS-Plus",
+        "url": "https://x.com/Alibaba_Qwen/status/2127794931947516291",
+        "summary": "Qwen's speech synthesis model ranked #1 on both provider voices and controlled voice cloning leaderboards.",
+        "why": "Voice cloning quality matters for our Vapi agents on EverRaise; a leaderboard-topping open model gives us another TTS option to test before locking into a vendor."
+      },
+      {
+        "id": "voxtral-small-24b-entity-benchmark",
+        "title": "Voxtral Small 24B tops Voice Arena Entity Benchmark",
+        "url": "https://x.com/MistralAI/status/2127701393465311549",
+        "summary": "Mistral's Voxtral Small 24B ranks #1 among open-source models on Voice Arena's entity benchmark, leading on names, emails, and digits recognition.",
+        "why": "Name and email accuracy in voice agents is a recurring pain point in call grading for SalesKick; an open model that gets entities right could reduce post-processing fixes."
+      }
+    ],
+    "research": [
+      {
+        "id": "2611.38220",
+        "title": "TesseraKV: KV Paging via Co-retrieval",
+        "url": "https://arxiv.org/abs/2611.38220",
+        "summary": "A new KV cache paging method that groups keys by co-occurrence and retrieves pages jointly, cutting memory bandwidth in long-context agentic workloads.",
+        "why": "Our agents routinely hit long contexts; anything that reduces KV bandwidth without accuracy loss makes serving cheaper and faster on the same hardware."
+      },
+      {
+        "id": "2611.38629",
+        "title": "JS²: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference",
+        "url": "https://arxiv.org/abs/2611.38629",
+        "summary": "Combines scheduling and speculative decoding to cut job completion time for agent workflows where the bottleneck shifts from decode latency to queue delay at high concurrency.",
+        "why": "Agent inference cost and latency compounds when multiple agents or steps run in parallel; joint scheduling could let us serve more SalesKick and Pipeline agents on the same batch without provisioning extra capacity."
+      },
+      {
+        "id": "2611.41580",
+        "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
+        "url": "https://arxiv.org/abs/2611.41580",
+        "summary": "A benchmark for multi-modal agent memory that separates retrieval errors from answer generation errors, covering what was said, shown, heard, and played over long sessions.",
+        "why": "Botterfly uses Mnemosyne for long-term memory; a benchmark that separates recall from answer quality gives us a clearer signal when tuning Botterfly's retrieval weights or testing a new embedding model."
+      },
+      {
+        "id": "2611.39334",
+        "title": "You Don't Need Long Context, You Need the Record",
+        "url": "https://arxiv.org/abs/2611.39334",
+        "summary": "Frequent compaction keeps coding agents accurate on benchmarks while staying under short context; the post-compaction context kept only 6% exact answers and 40% gist at real compaction points.",
+        "why": "Hermes compacts context to stay fast and cheap; this paper quantifies what's lost and confirms that explicit memory retrieval beats trying to cram everything into the window."
+      }
+    ],
+    "releases": [
+      {
+        "id": "langfuse-v4.91.0",
+        "title": "Langfuse v4.91.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.91.0",
+        "summary": "Topics features (cross-facet filtering, global toggle, map deletion), evaluator setup improvements, Azure Entra ID auth for AI Gateway, and new prompt metrics exported to core data.",
+        "why": "We use Langfuse on Pipeline's clients; the Azure auth addition means we can route through the gateway for a client on Azure without managing separate credentials."
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50717444",
+        "title": "Ty 1.0: Fast Python type checker and language server",
+        "url": "https://astral.sh/blog/ty-1.0",
+        "summary": "Astral released Ty, a Rust-based Python type checker and language server that's 10x faster than mypy on large codebases; 500 points, 119 comments.",
+        "why": "We run mypy in CI on every Python service; a 10x speedup from the Ruff team could cut PR check time and make type checking in the editor instant on the larger repos like SalesKick's backend."
+      },
+      {
+        "id": "50717029",
+        "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+        "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+        "summary": "An analysis showing that Claude's 5-minute cache TTL makes agent workflows where steps take longer than 5 minutes pay full input costs repeatedly, while OpenAI's 30-minute window absorbs those pauses.",
+        "why": "We use Claude heavily for agents and code review; understanding the cache TTL impact helps us decide when to switch models or restructure workflows to stay within the cache window."
+      },
+      {
+        "id": "50712416",
+        "title": "Hetzner Inference API",
+        "url": "https://www.hetzner.com/ai/inference-api/",
+        "summary": "Hetzner launched an inference API for hosted models; 536 points, 174 comments debating pricing and whether Hetzner's network and support can match hyperscale cloud providers.",
+        "why": "We route inference through OpenRouter for cost and redundancy; another inference provider with Hetzner's typically aggressive pricing is worth a pilot if the models and uptime hold up."
+      },
+      {
+        "id": "50716345",
+        "title": "Anthropic suspended us in the busiest week of the year",
+        "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+        "summary": "A developer's account of being suspended by Anthropic without warning during peak usage, with no fast path to reinstatement; 454 points, 336 comments on the risk of single-vendor lock-in.",
+        "why": "We rely on Claude for production agents at SalesKick and Pipeline; this is a reminder to keep OpenRouter fallbacks tested and ready, and never let one vendor be a single point of failure."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2127839008151736748",
+        "title": "Claude auto-connect for Team and Enterprise",
+        "url": "https://x.com/ClaudeDevs/status/2127839008151736748",
+        "summary": "Claude as the trusted issuer for plugin auto-connect is now generally available on Team and Enterprise plans; teams can configure plugins to connect automatically when users log in.",
+        "why": "Botterfly runs on Hermes with skills and MCP plugins; if we ever put Botterfly behind an enterprise Claude account, auto-connect removes a manual step in onboarding new plugins."
+      },
+      {
+        "id": "2127808898597900493",
+        "title": "A new fully open model suite from Meta",
+        "url": "https://x.com/rasbt/status/2127808898597900493",
+        "summary": "Sebastian Raschka on a new suite of open models (275M to 2.7B): a hybrid architecture with 4 Gated DeltaNet layers per full-attention layer, no positional encodings, and a training data point for 2026.",
+        "why": "Small open models are useful for fast local coding tool routing and small specialized tasks; this architecture evolution is worth comparing against Qwen and Gemma for on-device or edge use."
+      },
+      {
+        "id": "2127795835341840412",
+        "title": "Qwen3.8-27B hits 13k+ likes in its first month",
+        "url": "https://x.com/Alibaba_Qwen/status/2127795835341840412",
+        "summary": "Qwen celebrates 13k+ Hugging Face likes for Qwen3.8-27B in its first month, a new Hub record.",
+        "why": "Worth knowing, no direct use for us yet; the popularity signals that Qwen is maintaining momentum as a go-to open-weight family."
+      }
+    ]
+  },
+  "closing": "Python releases: none in the window. Next.js 16.5.0 RC and canary releases in the window; skipping per the rubric (stable only).",
+  "thin_sections": ["releases"]
+}
