@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-03",
+  "title": "The Pulse, Thursday 3 December 2026",
+  "tldr": "Post-quantum cryptography went from a future concern to an immediate migration yesterday: the NSA issued an urgent call, OpenAI, Anthropic, Google, Microsoft and others signed a joint statement, WireGuard announced v2 with PQ support, and OpenSSH shipped its implementation. On models, Z.ai launched GLM-5.4 with native multimodal and a Loop Transformer that adds reasoning without new parameters, and Recursive's Flint 1.1 landed on OpenRouter as a free 2.5B-active MoE built for coding agents.",
+  "sections": {
+    "models": [
+      {
+        "id": "z-ai/glm-5.4-20261202",
+        "title": "Z.ai GLM-5.4",
+        "url": "https://openrouter.ai/z-ai/glm-5.4",
+        "summary": "Z.ai's first flagship model with native vision (text, image, video input), a 1M-token context window, and their new Loop Transformer architecture that adds reasoning depth without growing parameter count.",
+        "why": "Multimodal input matters for agents that scrape or nav UIs; Loop Transformer is a fresh architecture approach to reasoning that we'll watch, and it's on OpenRouter day zero so we can try it.",
+        "source": "openrouter"
+      },
+      {
+        "id": "recursive/flint-v1.1-20261202",
+        "title": "Recursive Flint 1.1",
+        "url": "https://openrouter.ai/recursive/flint-v1.1",
+        "summary": "Open-weight MoE with 2.5B active parameters out of 39.8B total, 256K context, purpose-built for coding agents with improved agentic coding, multi-turn tool use, and instruction following over 1.0. Free on OpenRouter.",
+        "why": "A specialized coding agent model at 2.5B active is an obvious lightweight option for our panels and coding harnesses when Sonnet/Luna overhead matters; free hosting makes it cheap to eval.",
+        "source": "openrouter"
+      },
+      {
+        "id": "2128168040353407364",
+        "title": "Claude Managed Agents on AWS Bedrock",
+        "url": "https://x.com/ClaudeDevs/status/2128168040353407364",
+        "summary": "Public preview of Claude agents on Bedrock: bash and file editing run in your own AWS account under your IAM policies and audit logs.",
+        "why": "Clients with Bedrock already approved can now run Claude agents under their existing AWS infra and compliance setup; the IAM-scoped tools reduce the integration lift.",
+        "source": "x_posts"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.02036",
+        "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
+        "url": "https://arxiv.org/abs/2612.02036",
+        "summary": "Quantizes the KV cache to low-bit precision with high quality, lowering memory use and speeding decoding by reducing the memory read bottleneck at each step.",
+        "why": "KV cache size caps our serving concurrency and long-context reuse; any compression that holds quality and accelerates serving is worth testing against our workloads.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.00909",
+        "title": "Evaluating KV-Cache Eviction Policies for LLM Agents",
+        "url": "https://arxiv.org/abs/2612.00909",
+        "summary": "Studies what happens when serving engines evict parts of the shared system prompt from an agent session's KV cache to save memory: the session loses tool documentation but frees nothing, because that prefix is shared across sessions.",
+        "why": "We ship long system prompts with tool docs to agents; if Hermes or a client's serving setup evicts the prefix, sessions break silently. The paper names the trap.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.01976",
+        "title": "D-ACR: Dialogue-Aware Context Retrieval for Long-Term Conversational Memory",
+        "url": "https://arxiv.org/abs/2612.01976",
+        "summary": "Retrieval method tailored for conversation history: accounts for dialogue structure and turn context instead of treating prior turns as independent documents.",
+        "why": "Hermes accumulates multi-day conversation logs; a dialogue-aware retrieval method could improve Mnemosyne recall of relevant turns over flat document chunking.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.00411",
+        "title": "FormalClaw: Reliable Agent Communication through Verification-Grounded Protocol",
+        "url": "https://arxiv.org/abs/2612.00411",
+        "summary": "Proposes a protocol for multi-agent coordination that verifies messages against a spec before delivery, catching hallucinated tool results and contract violations before they propagate.",
+        "why": "Our multi-agent panels and wehshi runs coordinate through message passing; verification-backed protocols could prevent downstream errors from upstream hallucinations.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.02447",
+        "title": "SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents",
+        "url": "https://arxiv.org/abs/2612.02447",
+        "summary": "Offloads spatial reasoning tasks to specialized lightweight models instead of iterative multi-turn decoding on large VLMs, reducing latency and tool call overhead.",
+        "why": "GUI agents for computer-use or mobile-nav tasks spend most of their latency on spatial reasoning; delegating that to a fast specialist model is a pattern we could apply.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "466634020",
+        "title": "Langfuse v4.92.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.92.0",
+        "summary": "UI customization options, SCIM groups support, built-in facet updates for topics with optional backfill, and error handling for oversized traces in evals.",
+        "why": "We use Langfuse for tracing SalesKick and Pipeline agents; the eval improvements and trace size handling touch our current setup.",
+        "source": "github"
+      },
+      {
+        "id": "466559934",
+        "title": "Next.js v16.5.0",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.5.0",
+        "summary": "Stable release with agent upgrade telemetry, custom webpack support, improved dev error frames, and turbopack GC controls.",
+        "why": "We ship Next.js apps for clients; the custom webpack support and improved dev tooling affect our build and debug flows.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50730738",
+        "title": "NSA advises immediate transition to post-quantum cryptography",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "hn_url": "https://news.ycombinator.com/item?id=50730738",
+        "summary": "The NSA called for organizations to begin migrating to NIST's post-quantum cryptography standards immediately, warning that adversaries are harvesting encrypted data now to decrypt later when quantum computers arrive. The industry responded: OpenAI, Anthropic, Google, Microsoft and others signed a joint statement, WireGuard announced v2 with PQ hybrid key exchange, and OpenSSH shipped its PQ implementation.",
+        "why": "Client data encrypted today could be decrypted in a few years; PQ migration is an infrastructure and compliance concern we need to track for every service we build, and several tools we use now have concrete migration paths.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50735572",
+        "title": "Anthropic and OpenAI should release their secret internal models",
+        "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "hn_url": "https://news.ycombinator.com/item?id=50735572",
+        "summary": "Dwarkesh Patel argues that leading labs hold back their strongest models internally for months, creating a capability gap between what the labs use and what developers can build with.",
+        "why": "If the labs' internal models are materially stronger, every agent we build is behind what's possible; understanding the deployment lag helps us plan when to wait vs. ship with what's available.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50726701",
+        "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+        "url": "https://deepmind.google/models/gemma/cellgemma/",
+        "hn_url": "https://news.ycombinator.com/item?id=50726701",
+        "summary": "Google DeepMind released CellGemma, a 2B model specialized for predicting cellular responses to genetic and chemical perturbations, trained on single-cell RNA-seq data.",
+        "why": "Worth knowing as a vertical-domain example: a domain-specific biology model from a major lab. No direct use for our current work.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50731215",
+        "title": "Finding faster quantum algorithms with agents and formal verification",
+        "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+        "hn_url": "https://news.ycombinator.com/item?id=50731215",
+        "summary": "DeepMind used agents to discover quantum algorithms and verified their correctness with formal methods, finding faster approaches than hand-engineered solutions.",
+        "why": "Agents plus formal verification for algorithm search is a pattern that applies beyond quantum: agent proposes, verifier proves. Relevant for code generation with proof objectives.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2128172448981885077",
+        "title": "Mistral announces GLM-5.4 on Mistral Cloud, day zero",
+        "url": "https://x.com/MistralAI/status/2128172448981885077",
+        "summary": "Mistral added Z.ai's GLM-5.4 to their platform on launch day, highlighting the Loop Transformer architecture and image input support.",
+        "why": "Day-zero hosting on a second provider (OpenRouter and Mistral both) means we have redundancy and can compare pricing; Loop Transformer is a fresh architecture to track.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2128026328871952420",
+        "title": "Addy Osmani releases nine personal agentic workflows for Opus 5.5 and Fable 5.2",
+        "url": "https://x.com/addyosmani/status/2128026328871952420",
+        "summary": "Addy Osmani from Anthropic shared nine paste-ready Claude Code workflows tuned for real engineering tasks, no coding required.",
+        "why": "Proven agentic prompts from a Claude insider are high-value templates; we should extract the patterns and compare them against our own agent instructions.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2128148538475552819",
+        "title": "OpenAI expands ChatGPT dots to Europe",
+        "url": "https://x.com/OpenAIDevs/status/2128148538475552819",
+        "summary": "OpenAI expanded dots (proactive task agents in ChatGPT) to EU users, responding to the \"when EU?\" requests.",
+        "why": "Dots are OpenAI's vision for ambient agents; EU expansion means more users will encounter agentic experiences, setting expectations for what agents should do.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2128203645791641664",
+        "title": "OpenAI Developers plugin now includes LLM migration skill",
+        "url": "https://x.com/OpenAIDevs/status/2128203645791641664",
+        "summary": "The OpenAI Developers plugin for ChatGPT and Codex added a built-in skill to migrate existing LLM apps to the OpenAI Responses API.",
+        "why": "Migration tooling as a skill inside an agent is a concrete integration pattern; we've seen migration as a one-off script, not as agent-native capability.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "Python releases: nothing in the window. The arXiv feed was rebuilt on schedule (Wed, 02 Dec 2026 06:24:19 +0000) and all sources returned data.",
+  "window": {
+    "since": "2026-12-02T04:30:50+00:00",
+    "until": "2026-12-03T04:30:50+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
