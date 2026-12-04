@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-04",
+  "tldr": "Post-quantum cryptography jumps from theory to production: Cloudflare commits to full deployment in 2027, Anthropic and major labs issue a joint statement, and Tailscale ships PQC key exchange in v1.106. Qwen's 35B MoE (3B activated) arrives with Apache 2.0 licensing and 1M native context. Meanwhile, coding-agent benchmarks evolve past test-passing to measure merge-readiness, and three OpenRouter guides tackle agent memory, cost-per-customer tracking, and RAG-vs-MCP tradeoffs.",
+  "sections": {
+    "models": [
+      {
+        "id": "minimax/minimax-m4-20261203",
+        "url": "https://openrouter.ai/minimax/minimax-m4",
+        "title": "MiniMax M4 on OpenRouter",
+        "summary": "66B active (2.74T total) open-weight multimodal MoE with 1M context, text+image+video input, suited for agentic workflows.",
+        "why": "MoE at this scale fits our Supabase edge function limits; multimodal input unblocks Pipeline's EverRaise screenshot grading and SalesKick video coaching proofs-of-concept."
+      },
+      {
+        "id": "2128672205282435077",
+        "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+        "title": "Qwen4-35B-A3B: 35B MoE, 3B activated",
+        "summary": "Native multimodal MoE (35B total, 3B activated per token), 1M-token context, Apache 2.0, matches Qwen3.8-Flash-Next at one-third the size.",
+        "why": "3B activation cost makes it viable for high-volume Pipeline SMS and email generation; Apache 2.0 lets us fine-tune for client-specific voice without re-licensing."
+      },
+      {
+        "id": "50749376",
+        "url": "https://openeurollm.eu/blog/prelude-announcement",
+        "title": "Prelude 9B open European model",
+        "summary": "9B-parameter open-weight model from the European LLM consortium, trained under EU sovereignty rules.",
+        "why": "No direct use for us yet; worth knowing if a client asks about EU data residency and wants local inference."
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.03541",
+        "url": "https://arxiv.org/abs/2612.03541",
+        "title": "Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge",
+        "summary": "Proposes schema-based memory that structures user facts as typed slots instead of flat summaries, with evolution over time.",
+        "why": "Botterfly's Mnemosyne uses typed memory layers; Schema-Mem's slot approach could refine our canonical memory layer and reduce redundant persona rules."
+      },
+      {
+        "id": "2612.02795",
+        "url": "https://arxiv.org/abs/2612.02795",
+        "title": "ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents",
+        "summary": "Rule-based classifier detects hallucinated tool calls, missing arguments, and repeat failures in real time, correcting without retraining.",
+        "why": "EverRaise voice agents call Vapi tools and scheduling APIs; a self-healing loop could catch malformed calls before they hit production workflows."
+      },
+      {
+        "id": "2612.03651",
+        "url": "https://arxiv.org/abs/2612.03651",
+        "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+        "summary": "Uses agentic search to compress shared prefixes in KV caches, reducing evictions and recomputation as context and prefix reuse grow.",
+        "why": "Pipeline's long RAG contexts and repeated system prompts are prefix-cache candidates; AutoCache's compression could cut first-token latency on Supabase edge functions."
+      },
+      {
+        "id": "2612.02506",
+        "url": "https://arxiv.org/abs/2612.02506",
+        "title": "MergeReady-Bench: Evaluating Coding Agents Beyond Test Passing",
+        "summary": "Benchmark judges whether a coding agent's PR stays in scope, fits the codebase, includes adequate tests, and produces a trustworthy report—not just whether tests pass.",
+        "why": "We're building the wehshi review panel to enforce the same bar; MergeReady-Bench codifies what \"merge-ready\" means and could seed calibration datasets."
+      },
+      {
+        "id": "2612.03021",
+        "url": "https://arxiv.org/abs/2612.03021",
+        "title": "Multi-Signal Internal-State Online Quality Monitoring for LLM Serving",
+        "summary": "Internal-state probes flag hallucinations, unsafe outputs, and prompt injections mid-generation, at a fraction of the cost of text judges.",
+        "why": "SalesKick's call grading and EverRaise's agent replies need hallucination detection; probing internal states before the full response is cheaper than judging after."
+      }
+    ],
+    "releases": [
+      {
+        "id": "468069608",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.8.0",
+        "title": "LangChain Anthropic 1.8.0",
+        "summary": "Adds AnthropicPauseTurnMiddleware to finish paused turns, updates model profiles, and replaces retiring Claude 4.5 models.",
+        "why": "Pipeline EverRaise uses LangChain with Claude for voice-agent planning; pause-turn middleware lets us handle incomplete tool calls without failing the session."
+      },
+      {
+        "id": "468043296",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.93.0",
+        "title": "Langfuse 4.93.0",
+        "summary": "Performance improvements: slim by-id reads for existence checks, session trace list from events_core, and GROUP BY ROLLUP/CUBE compilation.",
+        "why": "We run Langfuse for SalesKick and Pipeline observability; faster trace reads and existence checks reduce dashboard lag on high-volume days."
+      },
+      {
+        "id": "468066287",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.6",
+        "title": "LangChain OpenAI 1.8.6",
+        "summary": "Keeps structured output refusal check in the parser step, refreshes model profiles with prompt-cache policies.",
+        "why": "We use LangChain OpenAI integrations for DSPy workflows; refusal-check placement in the parser prevents silent failures when a model refuses structured output."
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50744609",
+        "url": "https://blog.cloudflare.com/project-quantum-leap/",
+        "title": "Cloudflare will be fully post-quantum in 2027",
+        "summary": "Cloudflare commits to deploying post-quantum cryptography across its network by 2027, replacing current key exchange and signing algorithms.",
+        "why": "If a team runs services behind Cloudflare, PQC is automatic; if we deploy on bare VPS or AWS, we need to plan our own PQC rollout before quantum breaks current TLS."
+      },
+
+      {
+        "id": "50749139",
+        "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+        "title": "Rex is now available to everyone",
+        "summary": "Superlogical opens access to Rex, their agentic reasoning engine, after limited beta.",
+        "why": "Worth knowing, no direct use for us yet; if a client asks about external reasoning engines for complex multi-step workflows, Rex is one option."
+      },
+      {
+        "id": "50748168",
+        "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+        "title": "How far behind are open-weight models?",
+        "summary": "Sebastian Raschka quantifies the lag: best open-weight models are roughly six months behind frontier models in general capabilities.",
+        "why": "When we choose a model, this sets the expectation: open-weight trades capability lag for cost and control; six months is the current tax."
+      },
+      {
+        "id": "50747624",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+        "title": "MiniMax-M4 open-weight multimodal MoE",
+        "summary": "MiniMax releases M4 weights on Hugging Face: 66B active / 2.74T total MoE, natively multimodal (text, image, video).",
+        "why": "Same as the OpenRouter listing; M4's MoE structure and multimodal input fit both edge functions and local experiments without API rate limits."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2128621163396088106",
+        "url": "https://x.com/ClaudeDevs/status/2128621163396088106",
+        "title": "Anthropic Terraform provider in public beta",
+        "summary": "Claude Platform resources—workspaces, agents, members, skills—can now be defined as Terraform code, versioned and reviewed with infrastructure.",
+        "why": "We manage Claude agents for SalesKick and Pipeline; Terraform lets us version agent configs beside RLS policies and deploy them through the same PR flow."
+      },
+      {
+        "id": "2128490064321679480",
+        "url": "https://x.com/MistralAI/status/2128490064321679480",
+        "title": "Mistral Crash Dynamics (Crashtral)",
+        "summary": "Mistral's first physics foundation model predicts full-vehicle crash trajectories in seconds, joining Timestral and Clipstral in the Forged family.",
+        "why": "No direct use for us; demonstrates that foundation models are expanding past text and vision into narrow engineering domains where simulation was the only option."
+      },
+      {
+        "id": "2128416994567348586",
+        "url": "https://x.com/MistralAI/status/2128416994567348586",
+        "title": "Mistral output marking and detection",
+        "summary": "Mistral enables output marking (watermarking) and detection across Vibe, Studio, and API; marking is on by default in Vibe, optional in API.",
+        "why": "If a client asks whether generated content is detectable, Mistral's marking is a vendor-level answer; we can enable it per request in our Mistral calls."
+      },
+      {
+        "id": "2128613249595699212",
+        "url": "https://x.com/NousResearch/status/2128613249595699212",
+        "title": "Hermes Agent inside NVIDIA OpenShell sandbox",
+        "summary": "Nous Research ships an OpenShell plugin that runs Hermes Agent in an NVIDIA OpenShell sandbox, beta on Windows 11, macOS, and Linux.",
+        "why": "We run Hermes Agent for Botterfly; OpenShell sandboxing isolates tool execution from the host—useful for untrusted code-gen tasks or client demos."
+      }
+    ]
+  },
+  "closing": "",
+  "thin_sections": []
+}
