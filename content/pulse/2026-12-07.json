@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-07",
+  "title": "The Pulse, Monday 7 December 2026",
+  "tldr": "OpenAI and Anthropic disclosed that AI discovered a practical attack on ECC P-256, the cryptography behind most HTTPS connections. The joint statement recommends accelerating post-quantum migration; OpenSSH already shipped composite quantum-resistant keys. Meanwhile, Microsoft released Sico-GUI, a family of vision models for mobile and desktop GUI agents that runs on-device.",
+  "sections": {
+    "models": [
+      {
+        "id": "microsoft/Sico-GUI-9B",
+        "title": "Microsoft Sico-GUI (0.8B to 9B)",
+        "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+        "summary": "Four Qwen-based vision models (0.8B, 2B, 4B, 9B) trained for GUI automation on Android and desktop, released with training code and benchmarks.",
+        "why": "On-device GUI agents are exactly what SalesKick's mobile flows and EverRaise's coaching interface need — no API latency, no per-call cost, runs offline.",
+        "source": "huggingface"
+      }
+    ],
+    "research": [],
+    "releases": [
+      {
+        "id": "469032318",
+        "title": "Langfuse v4.94.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.94.0",
+        "summary": "Metadata keys now show as tracing table columns, Topics clusters say when they were last processed, and the AI Gateway adds model access policies.",
+        "why": "The metadata columns feature ships exactly what we asked for in the October feedback thread — filter runs by custom tags without opening each trace.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50775641",
+        "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "hn_url": "https://news.ycombinator.com/item?id=50775641",
+        "summary": "OpenAI and Anthropic report that AI research has found a practical attack against ECC P-256 and similar curves, making 256-bit elliptic curve cryptography crackable with reasonable compute.",
+        "why": "Every HTTPS connection we make — to Supabase, OpenRouter, Vapi, client APIs — relies on ECC P-256. If the attack is real, the entire web security layer needs post-quantum upgrades within months.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50781297",
+        "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+        "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+        "hn_url": "https://news.ycombinator.com/item?id=50781297",
+        "summary": "OpenSSH merged a commit adding post-quantum hybrid keys (NIST's ML-DSA 87 lattice signature plus ECDSA p384) and switched the default keygen to ECDSA p384.",
+        "why": "Our deploy targets (pandybot, client staging boxes, AWS instances) all SSH with Ed25519 or ECDSA p256 keys. The OpenSSH maintainers shipping quantum-resistant defaults is a sign the timeline moved up.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50783703",
+        "title": "LLM UI smells and how to avoid them",
+        "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+        "hn_url": "https://news.ycombinator.com/item?id=50783703",
+        "summary": "A practitioner's gist listing thirteen UI anti-patterns in LLM products: fake streaming, no stop button, no edit-and-retry, walls of markdown, and hidden token costs.",
+        "why": "SalesKick's coaching UI and Pipeline's client dashboards hit four of these — the gist is a checklist we can run through before the next sprint.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50779419",
+        "title": "The bitter lesson for agent memory",
+        "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "hn_url": "https://news.ycombinator.com/item?id=50779419",
+        "summary": "An argument that semantic vector search over all past context beats hand-tuned memory hierarchies, citing Hermes and Botterfly's Mnemosyne as examples of the bitter lesson applied to agent memory.",
+        "why": "This is a take on our own work — Mnemosyne uses BEAM (Bayesian episodic and associative memory) precisely because hierarchies beat naive vector search in our evals, contrary to the post's claim.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50774578",
+        "title": "Mistral Vibe: The coding agent for chonky codebases",
+        "url": "https://mistral.ai/products/vibe/",
+        "hn_url": "https://news.ycombinator.com/item?id=50774578",
+        "summary": "Mistral's new coding agent product, marketed for large codebases with a visual workspace and crash simulation demos.",
+        "why": "Direct competitor to Claude Code and Codex in the coding-agent space. Worth a probe on our repos to see if the 'chonky codebase' claim holds for Pipeline's monorepo.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2128934718662172914",
+        "title": "Claude Code desktop improvements",
+        "url": "https://x.com/ClaudeDevs/status/2128934718662172914",
+        "summary": "Claude Code desktop can now draft your CLAUDE.md file and edit it in-app, along with memory and settings.json on paid plans for local folders.",
+        "why": "We run Claude Code sessions daily on every repo. In-app CLAUDE.md drafting cuts the time to brief the agent from two prompts to zero manual setup.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2128842469789856087",
+        "title": "shadcn Laravel starter kits",
+        "url": "https://x.com/shadcn/status/2128842469789856087",
+        "summary": "shadcn released Laravel starter kits for PHP, Rust, and Go with UI SDK, giving 50+ components with the same API across React, Vue, and Svelte frontends.",
+        "why": "No direct use for us yet — we run Next.js, not Laravel — but the UI SDK cross-framework pattern is the approach we prototyped for Mackinac's legislative portal.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2129109534765703570",
+        "title": "claude.com/changelog launched",
+        "url": "https://x.com/addyosmani/status/2129109534765703570",
+        "summary": "Anthropic launched claude.com/changelog as the new home for updates across Claude, Claude Code, and the Claude Platform.",
+        "why": "We track Claude and Claude Code releases manually. Bookmarking the changelog means one less source to check in our weekly tooling review.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "Research: no new arXiv papers in the 72-hour window (Sunday's listing was empty). Models: no new OpenRouter additions since Friday.",
+  "thin_sections": ["research", "models"],
+  "window": {
+    "since": "2026-12-04T04:30:50+00:00",
+    "until": "2026-12-07T04:30:50+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
