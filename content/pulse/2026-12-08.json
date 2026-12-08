@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-08",
+  "title": "The Pulse, Tuesday 8 December 2026",
+  "tldr": "OpenRouter published five new tutorials—API key leak response, refusal detection, semantic caching, RAG evaluation, and DeepSeek vs Claude cost comparisons—all directly applicable to our agent work. arXiv dropped three agent benchmarks overnight, and a TeamViewer RCE chain plus a Linux TCP hijack bug both hit production infrastructure this weekend.",
+  "sections": {
+    "models": [],
+    "research": [
+      {
+        "id": "2612.06798",
+        "title": "Correct but Unsafe: Memory- and Thread-Safety Violations in LLM-Generated CUDA Kernels",
+        "url": "https://arxiv.org/abs/2612.06798",
+        "summary": "First large-scale study showing that LLM-generated GPU kernels pass functional tests yet contain memory and thread-safety violations that leak data or crash under load.",
+        "why": "Relevant for any work we do with LLM-generated performance-critical code—the paper quantifies the gap between \"tests green\" and \"production safe.\"",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.06351",
+        "title": "TRACE: Benchmarking Agentic Causal Estimation from Text under Covariate and Posterior Shift",
+        "url": "https://arxiv.org/abs/2612.06351",
+        "summary": "New benchmark for agents that estimate treatment effects from open-ended text, measuring performance when source and target populations differ.",
+        "why": "Applies to any agent we build that must reason about causal relationships from narrative documents—medical, legal, or policy contexts.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.07105",
+        "title": "UrbanAgentBench: Evaluating Multimodal Agents for Real-world Urban Task Solving in Fragmented Spatial Environments",
+        "url": "https://arxiv.org/abs/2612.07105",
+        "summary": "Benchmark for agents that reason over fragmented, multimodal urban data (maps, web, images) under partial observability.",
+        "why": "Useful reference for any agent that must stitch together information from multiple modalities and sources, not just spatial tasks.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.06456",
+        "title": "Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples",
+        "url": "https://arxiv.org/abs/2612.06456",
+        "summary": "Proposes structuring RAG evidence as a graph with explicit fact-level belief scores, so verdicts carry provenance and uncertainty instead of a binary yes/no.",
+        "why": "Directly applicable to our RAG work—EverRaise, Mackinac legislative research—when we need to audit where an answer came from and how confident each fact is.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.9",
+        "title": "Next.js v16.6.0-canary.9",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.9",
+        "summary": "Latest canary release; no user-facing features flagged in the changelog.",
+        "why": "Tracking canary progression; we ship on stable releases only.",
+        "source": "github"
+      },
+      {
+        "id": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai==1.8.8",
+        "title": "langchain-openai 1.8.8",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai==1.8.8",
+        "summary": "Patch release for the OpenAI integration library.",
+        "why": "We use LangChain and OpenAI models; patch updates land after we verify no regressions in our DSPy or direct LangChain calls.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50798828",
+        "title": "Thank You HN: Six Years of Mathematics",
+        "url": "https://news.ycombinator.com/item?id=50798828",
+        "hn_url": "https://news.ycombinator.com/item?id=50798828",
+        "summary": "Author reflects on six years of daily mathematics study and shares lessons learned.",
+        "why": "Interesting for anyone on the team maintaining a deliberate learning practice.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50800677",
+        "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+        "hn_url": "https://news.ycombinator.com/item?id=50800677",
+        "summary": "Long-standing Linux kernel bug allows unprivileged users to hijack TCP ports, disclosed on oss-security.",
+        "why": "Affects every Linux box we run—Supabase edge functions, Pipeline services, pandybot itself—and needs patching once the distro updates land.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50793983",
+        "title": "Critical Vulnerability Chain in TeamViewer Clients",
+        "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+        "hn_url": "https://news.ycombinator.com/item?id=50793983",
+        "summary": "TeamViewer discloses a chained RCE vulnerability in its Windows, macOS, and Linux clients; patches released.",
+        "why": "Relevant if any of our client teams use TeamViewer for support or deployment; worth checking and flagging the patch.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50797510",
+        "title": "They are vibecoding in the field",
+        "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+        "hn_url": "https://news.ycombinator.com/item?id=50797510",
+        "summary": "Essay on the rise of \"vibecoding\"—LLM-assisted development where the coder prompts and steers rather than writes most lines by hand.",
+        "why": "Describes our actual workflow with Claude Code, Codex, and Hermes; useful vocabulary for talking with clients about how we ship fast.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50794739",
+        "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+        "url": "https://www.int08h.com/post/p-256-obituary/",
+        "hn_url": "https://news.ycombinator.com/item?id=50794739",
+        "summary": "Post-quantum cryptography transition makes P-256 obsolete; the author writes an obituary for the elliptic curve that secured most of the modern web.",
+        "why": "Background for any crypto or auth work we do; the post-quantum timeline is shortening.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2130036423755780118",
+        "title": "OpenAI Codex video capture plugin",
+        "url": "https://x.com/OpenAIDevs/status/2130036423755780118",
+        "summary": "OpenAI announces a new Codex plugin that records app or project footage, edits it, and attaches video walkthroughs to PRs.",
+        "why": "Directly relevant for our code review and demo workflows—we already use Codex, and video walkthroughs would speed up client handoffs and review cycles.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2129962768455389488",
+        "title": "Mistral Multimodal Embed (Clipstral) demo",
+        "url": "https://x.com/MistralAI/status/2129962768455389488",
+        "summary": "Mistral demos Clipstral, their new multimodal embedding model for visual search, showing crop matching in agriculture use cases.",
+        "why": "Multimodal embeddings are on the roadmap for EverRaise (visual lead scoring) and any future product with image or video search.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2130021429462888488",
+        "title": "freeapi.so unified scraper API",
+        "url": "https://x.com/svpino/status/2130021429462888488",
+        "summary": "New API that lets agents read Reddit, YouTube, and TikTok with a single key; announced by @svpino with a link to freeapi.so.",
+        "why": "Useful for any research or social monitoring agent task; simplifies data collection from platforms we don't directly integrate.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "Models section thin: no new OpenRouter models, Hugging Face updates, or vendor model announcements in the window. Releases section thin: only canaries and a langchain-openai patch—Python itself, DSPy, Langfuse, and Node.js stable all quiet.",
+  "thin_sections": ["models", "releases"],
+  "window": {
+    "since": "2026-12-07T04:30:50+00:00",
+    "until": "2026-12-08T04:30:50+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
