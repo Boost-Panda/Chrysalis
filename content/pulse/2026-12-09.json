@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-09",
+  "title": "The Pulse, Wednesday 9 December 2026",
+  "tldr": "Hermes Agent hits 1.0 with a redesigned desktop and web interface. Google releases Nano Banana 3 for precise image generation and editing. GitHub's Copilot Fusion claims #1 on coding benchmarks at one-third the cost.",
+  "sections": {
+    "models": [
+      {
+        "id": "google/gemini-nano-banana-3-20261208",
+        "title": "Google: Nano Banana 3",
+        "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+        "summary": "Google's latest image generation and editing model succeeds Nano Banana 2.1 with text+image inputs returning images with optional text, transparent backgrounds, and consistent multi-turn edits.",
+        "why": "Our Pipeline clients need visual assets; a Google-backed model with precision editing and transparent outputs could slot into design workflows, especially for recurring templates.",
+        "source": "openrouter"
+      },
+      {
+        "id": "meta/muse-ember-1.1-20261208",
+        "title": "Meta: Muse Ember 1.1 (free)",
+        "url": "https://openrouter.ai/meta/muse-ember-1.1",
+        "summary": "Lightweight execution model from Meta suited for high-volume coding and agent work, succeeding Muse Ember with strengthened performance across agents, coding, and multimodal evals at roughly half the cost.",
+        "why": "For Botterfly and our coding agents: a free model with improved agent performance and 1M context is worth testing in the lower tiers of our review panels and subagent fan-outs.",
+        "source": "openrouter"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.10794",
+        "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+        "url": "https://arxiv.org/abs/2612.10794",
+        "summary": "Current agentic benchmarks treat decision-making as a black box and measure only final task success; this paper proposes failure-centric evaluation that captures execution quality throughout the trajectory.",
+        "why": "Botterfly runs multi-step workflows and panels; understanding where agents fail instead of just whether they succeed would improve our debugging and calibration.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.08318",
+        "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+        "url": "https://arxiv.org/abs/2612.08318",
+        "summary": "Compares agentic skill optimizers (multi-turn search over edits) against a single rewrite; finds the single-pass approach often wins, questioning whether iterative optimization pays off.",
+        "why": "We maintain skills for Botterfly; if a single well-prompted rewrite outperforms multi-turn refinement, we save cycles and simplify the calibration loop.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.08713",
+        "title": "QUILL: Query-Induced Readout Leverage for Long-Context Cache Eviction",
+        "url": "https://arxiv.org/abs/2612.08713",
+        "summary": "KV cache eviction method that keeps pairs based on query-dependent leverage (reading both key and value channels) rather than static single-channel scoring, bounding memory and latency for long-context inference.",
+        "why": "We hit long-context limits in RAG and multi-turn agents; query-aware eviction could improve memory efficiency on the boxes running Hermes and agent workflows.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.09588",
+        "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+        "url": "https://arxiv.org/abs/2612.09588",
+        "summary": "Co-design for offloading cold KV cache blocks to disaggregated storage in multi-turn agent workflows with dynamically shifting attention; keeps relevant state accessible without exhausting GPU HBM.",
+        "why": "Agent sessions across SalesKick and Pipeline tools accumulate long histories; storage-backed KV cache extends session length without scaling GPU memory linearly.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.10884",
+        "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+        "url": "https://arxiv.org/abs/2612.10884",
+        "summary": "New benchmark spanning data science, financial workflows, ticketing, and software engineering with ultra-long horizons; evaluates continual learning and in-task memory transfer across episodes.",
+        "why": "Botterfly's memory system (Mnemosyne) is built for cross-session learning; this benchmark would let us test whether it actually transfers lessons between tasks and sessions.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "python-3.14.11",
+        "title": "Python 3.14.11",
+        "url": "https://www.python.org/downloads/release/python-31411/",
+        "summary": "Interpreter release for Python 3.14 branch.",
+        "why": "Standard maintenance update; worth testing on staging before applying to services.",
+        "source": "python.org"
+      },
+      {
+        "id": "python-3.15.3",
+        "title": "Python 3.15.3",
+        "url": "https://www.python.org/downloads/release/python-3153/",
+        "summary": "Interpreter release for Python 3.15 branch.",
+        "why": "Newest branch; Pipeline and SalesKick Python services should validate against this in CI if they aren't already.",
+        "source": "python.org"
+      },
+      {
+        "id": "langchain-1.5.3",
+        "title": "LangChain 1.5.3",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+        "summary": "Includes IncompleteStreamError on stalled streams, MCP call timeouts, Claude 4.5 model retirement replacements, and LangGraph 1.3 support.",
+        "why": "We use LangChain across agent workflows; the MCP timeout and stream error handling affect Botterfly and Pipeline integrations.",
+        "source": "github"
+      },
+      {
+        "id": "langfuse-4.95.0",
+        "title": "Langfuse 4.95.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.95.0",
+        "summary": "Adds audit log CSV/JSON export, versioned external dashboard authoring, and AI gateway wildcard model suggestions.",
+        "why": "Langfuse is our observability layer; audit exports and improved AI gateway UX help when debugging agent traces and managing model routing.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50809071",
+        "title": "On Donald Knuth's lecture \"Claude and The Art of Computer Programming\"",
+        "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+        "hn_url": "https://news.ycombinator.com/item?id=50809071",
+        "summary": "740 points, 516 comments. A LessWrong reflection on Knuth's recent lecture about Claude and programming, discussing code quality and AI assistance.",
+        "why": "Claude powers a lot of our workflows; Knuth's perspective on code generation and the industry conversation around it matters for our coding standards and expectations.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50810899",
+        "title": "State of AI, 2026",
+        "url": "https://openrouter.ai/state-of-ai/2026",
+        "hn_url": "https://news.ycombinator.com/item?id=50810899",
+        "summary": "367 points, 131 comments. OpenRouter's annual industry report covering model advancements, cost trends, and usage patterns across providers.",
+        "why": "OpenRouter is our routing layer; their annual view on models and cost helps us plan spending and evaluate which providers to prioritize.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50811663",
+        "title": "Copilot Fusion",
+        "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "hn_url": "https://news.ycombinator.com/item?id=50811663",
+        "summary": "174 points, 107 comments. GitHub claims Copilot Fusion ranks first among coding agents at one-third the cost.",
+        "why": "Our team uses coding agents (Claude Code, OpenCode, Codex); a claimed leader at lower cost is worth evaluating against our current toolset.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2130395444509323555",
+        "title": "Hermes Agent 1.0.0 is here",
+        "url": "https://x.com/NousResearch/status/2130395444509323555",
+        "summary": "Nous Research announces Hermes Agent 1.0.0 with redesigned Desktop and Webapp working seamlessly across local, remote, and Hermes Cloud.",
+        "why": "Botterfly runs on Hermes; a 1.0 release with unified Desktop/Webapp affects our workflows, deployment, and how we onboard teammates into the agent environment.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2130377920824877172",
+        "title": "Unhobbling Agent Harnesses",
+        "url": "https://x.com/ClaudeDevs/status/2130377920824877172",
+        "summary": "ClaudeDevs shares a blog post covering agent harness anti-patterns that limit Claude's performance, with a skill to find and fix them.",
+        "why": "We build harnesses around Claude for Botterfly and client work; learning what hobbles performance lets us audit and improve our own tooling.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2130359349377986909",
+        "title": "Workload Authorization Grants (WAG) in beta",
+        "url": "https://x.com/ClaudeDevs/status/2130359349377986909",
+        "summary": "Claude Managed Agents and Claude Tag now support WAG in beta, an open standard co-authored by Anthropic that lets agents access systems with their own identity.",
+        "why": "Agent identity and secure access are recurring concerns; WAG addresses it with an open standard, potentially simplifying how we wire agents into protected services.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "Nano Banana 3 ran across Models, Hacker News, and the vendor feeds; counted once. Today's arxiv listing had strong coverage of agent memory, KV cache optimization, and failure-mode benchmarking.",
+  "window": {
+    "since": "2026-12-08T04:30:47+00:00",
+    "until": "2026-12-09T04:30:47+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
