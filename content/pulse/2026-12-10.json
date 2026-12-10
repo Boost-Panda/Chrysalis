@@ -1,0 +1,157 @@
+{
+  "$comment": "The Pulse, Thursday 10 December 2026",
+  "date": "2026-12-10",
+  "title": "The Pulse, Thursday 10 December 2026",
+  "tldr": "Claude ships async tools so agents can keep working while calls run, plus auto mode for custom tools, self-hosted pause controls, and daily risk detection. Google opens Gemini 4 access through Ultra plans in Hermes and six other coding agents. Node's December security release patches fifteen CVEs across three LTS lines, including four high-severity TLS and http2 flaws.",
+  "sections": {
+    "models": [],
+    "research": [
+      {
+        "id": "2612.13150",
+        "title": "Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization",
+        "url": "https://arxiv.org/abs/2612.13150",
+        "summary": "Coding agents can skip expensive per-repo indexing by relying on grep plus a feedback-trained reranker for issue localization.",
+        "why": "Expensive indexing slows down agent setup; grep with smart reranking could make issue triage faster in Claude Code and OpenCode workflows.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.12392",
+        "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+        "url": "https://arxiv.org/abs/2612.12392",
+        "summary": "Medical scribe evaluation via LLM judges that distinguish clinically critical errors from benign phrasing variations.",
+        "why": "EverRaise's call grading and SalesKick's coaching need similar medical-critical-vs-cosmetic distinctions; the judge design pattern applies directly.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.12436",
+        "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
+        "url": "https://arxiv.org/abs/2612.12436",
+        "summary": "A reasoning guard that prevents agents from executing malicious instructions in tool responses without blocking benign work.",
+        "why": "Our agents ingest emails, SMS, and web searches; guarding tool responses protects EverRaise and Meno flows from prompt injection.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.11982",
+        "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
+        "url": "https://arxiv.org/abs/2612.11982",
+        "summary": "Agents maintain compact, query-agnostic memory that adapts to diverse future questions without preserving full interaction history.",
+        "why": "Botterfly and our sales agents carry long conversations; efficient memory that serves diverse queries cuts context costs.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.12539",
+        "title": "Nullspan: Single-Pass Grounded Extraction, Calibrated Abstention, and Tree-Isolated 8K Typed Decisions with Zero Output Tokens",
+        "url": "https://arxiv.org/abs/2612.12539",
+        "summary": "Single-pass extraction with abstention on missing fields, avoiding per-token latency and forged values under prompt injection.",
+        "why": "Our Deno edge functions extract call data and form fields; grounded extraction with abstention prevents hallucinated fields and cuts latency billing.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "474905692",
+        "title": "Node.js December 2026 Security Releases (v26.15.0, v24.24.0, v22.24.0)",
+        "url": "https://github.com/nodejs/node/releases/tag/v26.15.0",
+        "summary": "Fifteen CVEs patched across three LTS lines: four high-severity (http2 FileHandle leak, TLS renegotiation auth reset, IPv6 TLS identity bypass, PEM prompt injection) and eleven medium.",
+        "why": "Our services run Node; http2 and TLS flaws apply to Pipeline's edge functions and SalesKick's API servers.",
+        "source": "github"
+      },
+      {
+        "id": "475711881",
+        "title": "langchain-core==1.9.3",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3",
+        "summary": "Raises IncompleteStreamError when a stream ends without a finish signal; fixes image detail forwarding and cancelled run messages.",
+        "why": "We use LangChain in retrieval pipelines; stream error detection and image detail fixes apply to Mackinac's hybrid retrieval.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50826306",
+        "title": "The internet needs new locks. Don't let NSA pick them",
+        "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+        "hn_url": "https://news.ycombinator.com/item?id=50826306",
+        "summary": "Post-quantum cryptography standardization process; concerns over NSA influence on algorithm selection.",
+        "why": "Node's security releases included TLS patches; the post-quantum debate matters for forward-looking encryption choices in our services.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50823377",
+        "title": "Theta – A foundation model trained on neural network weights directly",
+        "url": "https://weightspacelabs.ai/theta/",
+        "hn_url": "https://news.ycombinator.com/item?id=50823377",
+        "summary": "Model trained on parameters of other neural networks rather than data; approach to weight-space meta-learning.",
+        "why": "Worth knowing; no direct use for us yet, but weight-space learning could inform future model adaptation or compression research.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50826435",
+        "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+        "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+        "hn_url": "https://news.ycombinator.com/item?id=50826435",
+        "summary": "UK AISI report benchmarking Kimi K3.1 Pro against Claude on cyber security tasks; claims comparable performance.",
+        "why": "Model capability benchmarks inform routing decisions; if Kimi competes on security tasks, it's a candidate for cost-sensitive agent work.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50825254",
+        "title": "HashiCorp has identified unauthorized access to HCP Terraform",
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+        "hn_url": "https://news.ycombinator.com/item?id=50825254",
+        "summary": "HashiCorp discloses breach of CI systems leading to unauthorized HCP Terraform access; revocation and mitigation underway.",
+        "why": "We run Terraform for infrastructure; if we use HCP Terraform, credential rotation and the mitigation steps apply immediately.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50828924",
+        "title": "Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+        "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
+        "hn_url": "https://news.ycombinator.com/item?id=50828924",
+        "summary": "Backblaze's web UI leaked user file names to LinkedIn via a tracking pixel; privacy and security implications discussed.",
+        "why": "Reminder to audit third-party pixels in our dashboards; file-name leakage applies wherever we render private data near tracking code.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2130763921577726006",
+        "title": "@ClaudeDevs: Async tools, auto mode, and risk detection ship",
+        "url": "https://x.com/ClaudeDevs/status/2130763921577726006",
+        "summary": "Async tools on Messages API and Managed Agents let Claude work while slow tools run; auto mode for custom tools; self-hosted pause controls and daily risk detection for credential misuse.",
+        "why": "Our agents wait on Supabase queries and email sends; async tools let Claude work through other tasks, and risk detection catches credential misuse in self-hosted deployments.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2130794072285553120",
+        "title": "@NousResearch: Gemini 4 in Hermes via Google AI Ultra",
+        "url": "https://x.com/NousResearch/status/2130794072285553120",
+        "summary": "Google AI Ultra plans now work in Hermes, plus a Gmail connector for reading, searching, drafting, and sending email.",
+        "why": "Hermes is our agent runtime and Botterfly runs on it; Gemini 4 access and the Gmail tool extend what we can automate.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2130803209757458886",
+        "title": "@ClaudeDevs: How Claude Code doubled PR throughput while cutting reverts",
+        "url": "https://x.com/ClaudeDevs/status/2130803209757458886",
+        "summary": "Claude Code merged 7x as many changes from June to October while revert rate fell by two-thirds; post details review and testing decisions.",
+        "why": "We're evaluating when agents need human review; Claude's one-year incident analysis offers calibration data for our own guardrails.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2130620360689320315",
+        "title": "@Av1dlive: Nine-line system prompt for Opus 5.5",
+        "url": "https://x.com/Av1dlive/status/2130620360689320315",
+        "summary": "Anthropic engineer Lance Martin shared a nine-line system prompt pattern claimed to unlock full Opus 5.5 capability.",
+        "why": "System prompt patterns matter for our agent harnesses; if Opus 5.5 needs different scaffolding, the pattern is worth testing.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "Models: nothing notable in the window.",
+  "thin_sections": ["models"],
+  "window": {
+    "since": "2026-12-09T04:30:45+00:00",
+    "until": "2026-12-10T04:30:45+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
