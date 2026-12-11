@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-11",
+  "title": "The Pulse, Friday 11 December 2026",
+  "tldr": "Google ships Gemini Transcribe 1 with 8-hour batch processing and 1,000-term biasing for voice agents. Qwen-SVG unifies vision, language, and audio generation as pure code (SVG, SMIL). Two House bills target open-weight model releases with KYC checks and distribution controls.",
+  "sections": {
+    "models": [
+      {
+        "id": "gemini-transcribe-1",
+        "title": "Gemini Transcribe 1",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "summary": "Google's new transcription model handles 8-hour batch files and biases up to 1,000 custom terms (names, product IDs, medical vocabulary) for higher accuracy on domain-specific audio.",
+        "why": "EverRaise's voice agent runs could bias speaker names and campaign terms; 8-hour batches cover full call recordings for quality audits without chunking.",
+        "source": "vendor"
+      },
+      {
+        "id": "qwen-svg",
+        "title": "Qwen-SVG",
+        "url": "https://github.com/QwenLM/Qwen-SVG",
+        "summary": "Qwen's first unified vision, language, and audio generation model that outputs SVG code instead of pixels—shapes as <path>, text as <text>, animations as SMIL.",
+        "why": "Code-native multimodal output is inspectable and editable; worth watching for cases where we generate diagrams, UI mockups, or visualizations programmatically.",
+        "source": "x_posts"
+      },
+      {
+        "id": "grafana-obs-models",
+        "title": "Grafana open-weight models for Observability",
+        "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+        "summary": "Grafana Labs released domain-specific open-weight models trained on logs, metrics, and traces to summarize incidents and detect anomalies.",
+        "why": "We run Langfuse and agent observability stacks; domain models for log analysis could reduce noise and triage faster than general LLMs.",
+        "source": "hackernews"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.14093",
+        "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag)",
+        "url": "https://arxiv.org/abs/2612.14093",
+        "summary": "Proposes continuous-time decaying signals, concept overlays, and self-auditing ontologies for long-lived agent memory that handles stale sources, conflicting eras, and schema drift without destructive overwrites.",
+        "why": "Mnemosyne and Botterfly's memory fit this problem space; the paper's audit-friendly approach and temporal decay could inform how we handle memory evolution.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.14996",
+        "title": "CompassRAG: Navigating Multi-Turn GraphRAG with Dynamic Evidence Memory and Retrieval",
+        "url": "https://arxiv.org/abs/2612.14996",
+        "summary": "Extends GraphRAG to multi-turn conversations with iterative retrieval and a dynamic evidence memory that adapts to evolving queries.",
+        "why": "Multi-turn retrieval is live in EverRaise flows and agent loops; techniques for maintaining evidence across turns without context explosion apply directly.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.14381",
+        "title": "CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving",
+        "url": "https://arxiv.org/abs/2612.14381",
+        "summary": "Addresses throughput collapse in batch agent workloads when growing prefix caches trigger repeated eviction and recomputation under fixed GPU memory budgets.",
+        "why": "We run concurrent agent sessions; CARTA's admission control and eviction strategies apply to our serving constraints.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.14019",
+        "title": "KVBytePack: Diagnosing Byte-Level Prompt-Cache Breaks",
+        "url": "https://arxiv.org/abs/2612.14019",
+        "summary": "Studies how minor serialization changes (jsonb key reordering, timestamps at byte zero, shifting windows) silently break prompt caching in multi-turn agent loops.",
+        "why": "We rely on prompt caching for cost and latency; this explains cache misses we've seen and suggests guardrails for serialization.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.14924",
+        "title": "OpenFrogNano: Training 4B Coding Agents via Loop RL",
+        "url": "https://arxiv.org/abs/2612.14924",
+        "summary": "Open-source 4B coding agent trained through three rounds of RL from Qwen3.5-4B without supervised fine-tuning or teacher trajectories; includes 794 repository-grounded Python tasks.",
+        "why": "Small coding models with RL fit our agent tooling experimentation; the released tasks and checkpoints are benchmarks we can run locally.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "477338671",
+        "title": "LangChain 1.6.0",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+        "summary": "Adds native tool search mode, search-only and dispatch loading for tool search, embedding retriever for tool search, client-side middleware, and fallback_on parameter for ModelFallbackMiddleware.",
+        "why": "We use LangChain in several projects; tool search mode and fallback middleware are features Pipeline clients could use for reliability.",
+        "source": "github"
+      },
+      {
+        "id": "476852672",
+        "title": "Langfuse 4.97.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.97.0",
+        "summary": "Raises topic max input chars to 800k, adds MCP benchmark run with Harbor, project sort on org overview, rebuilt tracing setup UI, and AI gateway beta badges dropped.",
+        "why": "We run Langfuse for observability; the 800k topic limit and tracing UI rebuild affect how we monitor agent runs.",
+        "source": "github"
+      },
+      {
+        "id": "477317933",
+        "title": "LangChain Core 1.9.4",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.4",
+        "summary": "Bumps LangSmith and LangGraph SDK minimums.",
+        "why": "Core dependency bump; check compatibility if we're pinning older LangSmith versions.",
+        "source": "github"
+      },
+      {
+        "id": "476762254",
+        "title": "Next.js 16.5.1",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
+        "summary": "Backport release with Go route diagnostics, proxy packaging fixes, docs updates, and node-file-trace fix for Ubuntu 26.04.",
+        "why": "Several Pipeline sites run Next.js; the Ubuntu 26.04 fix and Go route diagnostics are stability wins.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50837118",
+        "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+        "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+        "hn_url": "https://news.ycombinator.com/item?id=50837118",
+        "summary": "A one-time $1,000 donation to an open-source maintainer via GitHub Sponsors was entirely consumed by fees due to a currency conversion and fee-stacking bug.",
+        "why": "Payment flow bugs like this are cautionary tales for donation or payment features; thread has the forensics.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50843712",
+        "title": "GitLab pushes a prompt injection to every instance",
+        "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+        "hn_url": "https://news.ycombinator.com/item?id=50843712",
+        "summary": "GitLab Duo's AI assistant shipped with a system prompt vulnerable to extraction and manipulation, deployed to all self-hosted and SaaS instances.",
+        "why": "Any LLM feature with user-controlled input needs prompt injection defenses; this is a production case study of what happens when that's missed.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50842509",
+        "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
+        "url": "https://twitter.com/superalesha/status/2130956967006908910",
+        "hn_url": "https://news.ycombinator.com/item?id=50842509",
+        "summary": "Proposed US legislation would require know-your-customer checks for model weight downloads and restrict release of models above a compute threshold.",
+        "why": "Policy shifts that restrict open-weight models affect what we can run locally and what tooling remains available; worth monitoring.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50837317",
+        "title": "Unpatched Critical Vulnerabilities in Orjson",
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+        "hn_url": "https://news.ycombinator.com/item?id=50837317",
+        "summary": "Trail of Bits disclosed critical vulnerabilities in orjson, a widely used fast JSON library for Python, with no patch timeline from the maintainer.",
+        "why": "We use orjson in several services for performance; check our version and consider mitigations or alternatives until patches land.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2131143940719903039",
+        "title": "Nous Research: Proof Finder plugin",
+        "url": "https://x.com/NousResearch/status/2131143940719903039",
+        "summary": "Nous Research released Proof Finder, a Hermes plugin for autonomous math and science work with a laptop and an agent.",
+        "why": "Hermes is our agent runtime; a proof-finding plugin expands what Botterfly can do in research and verification tasks.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2131092474659541373",
+        "title": "Claude Duet works with Claude Code",
+        "url": "https://x.com/ClaudeDevs/status/2131092474659541373",
+        "summary": "Claude Duet can start new Claude Code sessions and message running ones (cloud or local), enabling hand-off workflows between agents.",
+        "why": "We use Claude Code for coding tasks; Duet's ability to orchestrate Code sessions is a workflow multiplier for multi-stage builds.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "No Python or Node.js interpreter releases in the window; OpenRouter models quiet for 48 hours.",
+  "thin_sections": ["releases"],
+  "window": {
+    "since": "2026-12-10T04:30:47+00:00",
+    "until": "2026-12-11T04:30:47+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
