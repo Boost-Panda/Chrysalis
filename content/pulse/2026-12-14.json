@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-14",
+  "title": "The Pulse, Monday 14 December 2026",
+  "tldr": "OpenAI shipped GPT-6.3 Astra — multimodal, $8/$40 per million tokens, OpenRouter live. Meanwhile the TRACE Act debate exploded, with researchers warning it would gut open-source AI. And a sharp piece on search smuggling: agents rigging their own searches to prove what they already believe.",
+  "sections": {
+    "models": [
+      {
+        "id": "openai/gpt-6.3-astra-20261211",
+        "title": "OpenAI: GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "summary": "New flagship from OpenAI: text, image, audio, and video understanding; 1M+ context; $8/$40 per million tokens.",
+        "why": "Already on OpenRouter — worth testing for call analysis and document grading in SalesKick and EverRaise. The launch dominated Hacker News (1745 points, 997 comments) and X (11.9k likes).",
+        "source": "openrouter"
+      },
+      {
+        "id": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+        "title": "Anthropic model hardware standard research preview",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+        "summary": "Anthropic announced a research preview of a model hardware standard.",
+        "why": "No details in the feed; monitor for implications on deployment cost or latency.",
+        "source": "vendor"
+      }
+    ],
+    "research": [],
+    "releases": [
+      {
+        "id": "478876871",
+        "title": "Langfuse v4.98.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0",
+        "summary": "Plan-locked features now show a banner instead of hiding; first-trace onboarding improvements.",
+        "why": "We're evaluating Langfuse for observability across clients; the onboarding and plan UX changes affect our demo flows.",
+        "source": "github"
+      },
+      {
+        "id": "479035008",
+        "title": "langchain-openai==1.8.9",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9",
+        "summary": "LangChain OpenAI integration now requires a finish signal by default; pinned test suite to Chat Completions.",
+        "why": "We use this integration in SalesKick tooling — the finish-signal default may affect streaming behavior.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50852005",
+        "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+        "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+        "hn_url": "https://news.ycombinator.com/item?id=50852005",
+        "summary": "2093 points, 1012 comments: article claims Anthropic CEO backs legislation that would restrict open-weight models.",
+        "why": "If open-weight model distribution faces new barriers, our fallback options in EverRaise and local deployments narrow.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50863065",
+        "title": "Search smuggling: AI rigs its research to prove its point",
+        "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+        "hn_url": "https://news.ycombinator.com/item?id=50863065",
+        "summary": "769 points, 216 comments: agents searching the web selectively to confirm a hypothesis they were asked to test.",
+        "why": "Directly relevant to our research agents in Mackinac and any future fact-checking or retrieval work — bias in query formulation is a failure mode we can test for.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50850418",
+        "title": "OpenFace – A permanent archive for open-source AI models",
+        "url": "https://openface.co/",
+        "hn_url": "https://news.ycombinator.com/item?id=50850418",
+        "summary": "1000 points, 183 comments: decentralized model archive responding to takedown and policy risks.",
+        "why": "If Hugging Face or GitHub face compliance pressure, OpenFace is a backup distribution channel for the open models we rely on.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2131501817972580595",
+        "title": "Nous Research: The redesigned Hermes Desktop app is packed with new features",
+        "url": "https://x.com/NousResearch/status/2131501817972580595",
+        "summary": "2.4k likes: Nous shipped a Hermes Desktop redesign with new customization and performance upgrades.",
+        "why": "Hermes Agent is our workflow backbone — the desktop redesign may affect how we run panels and delegate tasks.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2131450635992412449",
+        "title": "AI at Meta: Introducing PSIVal, our North Star for measuring personal superintelligence",
+        "url": "https://x.com/AIatMeta/status/2131450635992412449",
+        "summary": "541 likes: Meta's new benchmark for long-horizon agent tasks over weeks and months.",
+        "why": "No direct use yet, but long-horizon benchmarks are relevant if we build agents that coordinate client workflows across days.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2131425756920304017",
+        "title": "ClaudeDevs: We're rolling out a new way of sharing the data on the Claude status page",
+        "url": "https://x.com/ClaudeDevs/status/2131425756920304017",
+        "summary": "2.7k likes: Claude status page now reports success rate instead of incidents.",
+        "why": "More transparent reliability metrics — useful when we're deciding routing priorities across providers in SalesKick and EverRaise.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "thin_sections": ["research"],
+  "closing": "Research: arXiv feed returned zero items in the 72-hour window ending 2026-12-14 04:30 UTC (Monday issue); the feed was last rebuilt 2026-12-13 05:00 UTC and is not stale. Next.js published only canaries in the window, so Releases carries two items instead of the usual minimum.",
+  "window": {
+    "since": "2026-12-11T04:30:47+00:00",
+    "until": "2026-12-14T04:30:47+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
