@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-15",
+  "title": "The Pulse, Tuesday 15 December 2026",
+  "tldr": "DeepSeek-v4.1-Flash-1214 launched with tool-call parallelism for coding agents, $0.08/$0.10 per million tokens — already on OpenRouter. OpenAI shipped Skydive, ChatGPT's real-time Mac control. Forty new papers overnight on agent memory, reasoning model testing, and agentic RAG shortcuts.",
+  "sections": {
+    "models": [
+      {
+        "id": "deepseek/deepseek-v4.1-flash-20261214",
+        "title": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+        "summary": "DeepSeek's December 14 update for coding agents: parallel tool calls, 1M context, $0.08/$0.10 per million tokens, OpenRouter live.",
+        "why": "Better tool-use agents at a tenth of GPT-6's price — worth testing for Botterfly's review panels and EverRaise's voice agent tools. Hacker News: 1973 points, 847 comments.",
+        "source": "openrouter"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.17860",
+        "title": "CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation",
+        "url": "https://arxiv.org/abs/2612.17860",
+        "summary": "EHR-based pipeline combining small-model planning with deterministic execution control and candidate compression; Qwen3-1.7B on MIMIC-IV.",
+        "why": "Shows a small-model agentic pattern we could apply in EverRaise call processing where lightweight retrieval + control beats prompting alone."
+      },
+      {
+        "id": "2612.18954",
+        "title": "The Scar of RL: Membership Inference Attack for Reasoning Models",
+        "url": "https://arxiv.org/abs/2612.18954",
+        "summary": "Detecting whether benchmark questions appeared in RL training for reasoning models; bias downstream evaluations.",
+        "why": "Direct relevance to our wehshi panel: if eval benchmarks leak into post-training, the model's review performance claims are suspect."
+      },
+      {
+        "id": "2612.17494",
+        "title": "Scaling Engineering Judgment at Roblox: Building Safe Autonomy into AI Code Review",
+        "url": "https://arxiv.org/abs/2612.17494",
+        "summary": "Roblox's production AI review system for 138M DAU platform: how they decide which agent-generated changes to trust.",
+        "why": "Direct fit for our wehshi review panel design: same bottleneck (trust), same scale requirements, real production patterns we can steal."
+      },
+      {
+        "id": "2612.17637",
+        "title": "ToolVisor: Interface Virtualization for Speculative Tool Execution by AI Agents",
+        "url": "https://arxiv.org/abs/2612.17637",
+        "summary": "Virtualized tool execution for agents: observe consequences without side effects, replacing mocks with live-state snapshots.",
+        "why": "Speculative execution pattern for agents calling real tools — relevant if EverRaise's scheduling agent needs to test-then-execute SMS or calendar writes."
+      }
+    ],
+    "releases": [
+      {
+        "id": "482471768",
+        "title": "langchain==1.7.0",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0",
+        "summary": "Deprecates the agent's v3 event streaming hooks; redacts PIIMiddleware output before streaming or persisting.",
+        "why": "We use LangChain in SalesKick tooling — the v3 deprecation may surface in our agent logs; the PII redaction helps compliance."
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50888574",
+        "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+        "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+        "hn_url": "https://news.ycombinator.com/item?id=50888574",
+        "summary": "1679 points, 263 comments: GitHub Sponsors payment delays reported by multiple maintainers.",
+        "why": "We rely on open-source tooling; payment failures hurt the ecosystem we depend on."
+      },
+      {
+        "id": "50895017",
+        "title": "Skydive",
+        "url": "https://openai.com/index/meet-skydive/",
+        "hn_url": "https://news.ycombinator.com/item?id=50895017",
+        "summary": "1196 points, 1072 comments: OpenAI's real-time desktop control in ChatGPT — see your Mac screen and operate it via voice or text.",
+        "why": "Same capability Anthropic's Computer Use shipped; the voice integration is new, and OpenAI's routing may beat Anthropic's on latency for EverRaise voice flows."
+      },
+      {
+        "id": "50893169",
+        "title": "Gemini Agent",
+        "url": "https://gemini.google/overview/agent/",
+        "hn_url": "https://news.ycombinator.com/item?id=50893169",
+        "summary": "462 points, 230 comments: Google's new agentic capabilities in Gemini Live, globally at no cost.",
+        "why": "Free tier agent access — relevant for EverRaise if Google's API pricing undercuts OpenAI and Anthropic on voice + tool use combined."
+      },
+      {
+        "id": "50894458",
+        "title": "Permission received from Arm to keep running this site",
+        "url": "https://arm.jonpalmisc.com/?date=20261214",
+        "hn_url": "https://news.ycombinator.com/item?id=50894458",
+        "summary": "742 points, 87 comments: Arm granted permission for community documentation site to continue.",
+        "why": "No direct use for us yet — worth noting the precedent if we publish vendor-related reference materials."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2132513194094846332",
+        "title": "ClaudeDevs: Auto-compact now starts in the background",
+        "url": "https://x.com/ClaudeDevs/status/2132513194094846332",
+        "summary": "4169 likes: Claude Code sessions now compact context in the background, reducing wait time.",
+        "why": "We run Claude Code for client PRs — background compaction keeps sessions moving when context fills up mid-review."
+      },
+      {
+        "id": "2132635379463537078",
+        "title": "ClaudeDevs: /eval-builder for code review evals",
+        "url": "https://x.com/ClaudeDevs/status/2132635379463537078",
+        "summary": "3894 likes: New /eval-builder command turns past PRs into code-review evals, showing which bugs were caught and which were missed.",
+        "why": "Direct fit for our wehshi panel calibration: we can backtest the panel's findings against known-bad PRs to tune the rubrics."
+      },
+      {
+        "id": "2132559140262416852",
+        "title": "OpenAI Developers: Skydive in ChatGPT and Codex",
+        "url": "https://x.com/OpenAIDevs/status/2132559140262416852",
+        "summary": "2699 likes: Real-time computer control via voice or text; jump in mid-action to steer it.",
+        "why": "Same as Hacker News Skydive item; the voice-first control pattern is worth testing for EverRaise call flows where the agent needs to navigate unfamiliar tools."
+      }
+    ]
+  },
+  "thin_sections": ["models"],
+  "closing": "Models: Anthropic's model hardware standard was already covered in yesterday's issue, leaving one item (the rubric minimum is two).",
+  "window": {
+    "since": "2026-12-14T04:30:46+00:00",
+    "until": "2026-12-15T04:30:46+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
