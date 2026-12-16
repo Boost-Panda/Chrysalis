@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-16",
+  "title": "The Pulse — 2026-12-16",
+  "tldr": "Google ships Lyria 4, full-length music generation through the Gemini API at $0.10 per song. Next.js published critical security fixes across three major versions—eight advisories including Server Action key exposure and DOS vulnerabilities affecting self-hosted deployments. Meanwhile forty arXiv papers overnight focused on agent memory, reasoning as cost, and multi-agent debate limits.",
+  "sections": {
+    "models": [
+      {
+        "id": "google/lyria-4-20261215",
+        "title": "Google: Lyria 4",
+        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+        "summary": "Full-length music generation (45 seconds to 5 minutes) in 48kHz stereo through the Gemini API; priced at $0.10 per song.",
+        "why": "Audio generation for demos and client assets—the per-song pricing model makes budgeting predictable compared to per-token music APIs.",
+        "source": "openrouter"
+      },
+      {
+        "id": "google/gemini-decision-2",
+        "title": "Google: Gemini Decision 2",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "summary": "Faster decision model with gains in long-context, multimodal, and routing tasks; replaces Gemini Decision 1.",
+        "why": "Decisions API fits structured extraction and routing work in our edge functions; faster decisions cut latency in EverRaise call grading and campaign triage.",
+        "source": "vendor"
+      },
+      {
+        "id": "juice/juice-1-20261215",
+        "title": "MagicPath: Juice 1",
+        "url": "https://openrouter.ai/juice/juice-1",
+        "summary": "Design model that takes a prompt and up to four reference images (screenshots, logos) and returns a complete page design.",
+        "why": "Design generation from references could speed up Pipeline's client landing-page work and reduce iterations on mockups.",
+        "source": "openrouter"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.20577",
+        "title": "Consensus Without Verification: When Does Multi-Agent Debate Outperform Majority Voting?",
+        "url": "https://arxiv.org/abs/2612.20577",
+        "summary": "Systematically tests whether multi-agent debate gains come from agent interaction or just independent sampling; finds debate often doesn't beat majority voting.",
+        "why": "Our wehshi panel runs multiple models in parallel—if debate adds no signal over sampling, we save orchestration complexity and can fan out votes instead.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.20681",
+        "title": "SSGM: A Framework and Evaluation Protocol for Governed Memory in Agentic AI Systems",
+        "url": "https://arxiv.org/abs/2612.20681",
+        "summary": "Framework for agent memory with gated writes, scoped reads, contradiction quarantine, and repair; evaluation protocol for memory governance.",
+        "why": "Mnemosyne and Botterfly's memory need governance for contradictions and scoped access; SSGM's protocol could inform our memory repair and audit tools.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.20708",
+        "title": "Treating Reasoning as a Cost in Open-World Agentic Planning",
+        "url": "https://arxiv.org/abs/2612.20708",
+        "summary": "Studies when LLM reasoning is worth invoking in sequential decisions and when to cache results; treats reasoning as a cost with latency and token budgets.",
+        "why": "Agents that reason at every step burn tokens and add latency—this paper's approach to caching reasoning results applies to our multi-step workflows.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.21580",
+        "title": "Build on Recall: Query-reusable Just-in-Time Construction for On-Device Agent Memory",
+        "url": "https://arxiv.org/abs/2612.21580",
+        "summary": "On-device agent memory construction deferred until query time, reducing upfront LLM calls and token overhead.",
+        "why": "Upfront memory construction is expensive; just-in-time memory fits our agent workflows where most memory never gets queried.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.22802",
+        "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
+        "url": "https://arxiv.org/abs/2612.22802",
+        "summary": "Learned eviction for KV caches in long-running agents to avoid prefix-cache thrashing in multi-session serving.",
+        "why": "Long agent runs exhaust GPU memory; learned eviction policies that preserve prefix reuse could keep our serving costs predictable.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "483902787",
+        "title": "Next.js v16.5.2 and v15.5.31 (security releases)",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2",
+        "summary": "Critical security fixes for eight advisories across v16 and v15 LTS: Server Action key exposure via unsafe distDir, DOS in HEAD handling, platform credential disclosure in redirect chains, DOS in image optimization.",
+        "why": "Several Pipeline sites run Next.js—these are critical patches for self-hosted or VPS deployments; the Server Action key leak is especially urgent.",
+        "source": "github"
+      },
+      {
+        "id": "483298799",
+        "title": "Langfuse v4.99.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.99.0",
+        "summary": "Authorization context resolver for ephemeral credentials, signed-in sessions through ContextResolver, and pricing updates for gpt-6.3-astra.",
+        "why": "We're evaluating Langfuse for Pipeline clients; the ContextResolver changes affect how we wire session auth into the tracing layer.",
+        "source": "github"
+      },
+      {
+        "id": "https://www.python.org/downloads/release/python-3160a3/",
+        "title": "Python 3.16.0a3",
+        "url": "https://www.python.org/downloads/release/python-3160a3/",
+        "summary": "Third alpha release for Python 3.16.",
+        "why": "Alpha releases let us test our services against upcoming Python changes; worth running in CI to catch deprecations early.",
+        "source": "python.org"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50906571",
+        "title": "Researcher releases iOS zero-day after no response from Apple",
+        "url": "https://github.com/lostfnm/hotd0g",
+        "hn_url": "https://news.ycombinator.com/item?id=50906571",
+        "summary": "1912 points, 987 comments: iOS zero-day disclosed publicly after Apple didn't respond; full exploit code on GitHub.",
+        "why": "iOS security affects any mobile integration work we do; the researcher's decision to publish without a patch is a case study in disclosure ethics."
+      },
+      {
+        "id": "50909348",
+        "title": "OpenPilot 1.0",
+        "url": "https://blog.comma.ai/openpilot1.0/",
+        "hn_url": "https://news.ycombinator.com/item?id=50909348",
+        "summary": "677 points, 257 comments: comma.ai's open-source driver assistance system hits 1.0 after years of development.",
+        "why": "Worth knowing; no direct use for us yet, but the 1.0 milestone for a production-deployed open agent system is a reference point."
+      },
+      {
+        "id": "50903585",
+        "title": "Principles of Loop Engineering",
+        "url": "https://jonathannen.com/principles-of-loop-engineering/",
+        "hn_url": "https://news.ycombinator.com/item?id=50903585",
+        "summary": "545 points, 357 comments: article on designing agent loops and feedback cycles for reliability and observability.",
+        "why": "Our agents run multi-turn loops; the principles on error recovery and state management apply directly to Botterfly's orchestration."
+      },
+      {
+        "id": "50913048",
+        "title": "We call upon Congress to protect open source and open-weight A.I.",
+        "url": "https://openintelligence.foundation/protect-open-models/",
+        "hn_url": "https://news.ycombinator.com/item?id=50913048",
+        "summary": "488 points, 216 comments: open letter advocating for legislation that preserves open-weight model releases.",
+        "why": "Policy changes that restrict open-weight models affect what we can run locally and what tooling stays available; worth monitoring."
+      },
+      {
+        "id": "50905666",
+        "title": "Go Contributions in the LLM Era",
+        "url": "https://go.dev/blog/llm-era",
+        "hn_url": "https://news.ycombinator.com/item?id=50905666",
+        "summary": "365 points, 125 comments: Go team's perspective on how LLMs are changing open-source contribution patterns and code review.",
+        "why": "We review code daily and use coding agents; the Go team's observations on LLM-generated contributions inform how we set review standards."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2132951643415367772",
+        "title": "Claude Code voice conversations now live",
+        "url": "https://x.com/ClaudeDevs/status/2132951643415367772",
+        "summary": "9809 likes: press the sound wave button and talk through what you want to build; Claude answers out loud and passes it to your session.",
+        "why": "We use Claude Code for client work—voice input speeds up task briefing and unblocks hands-off workflows when typing is awkward."
+      },
+      {
+        "id": "2132911536733602047",
+        "title": "Claude desktop app broadcast mode in beta",
+        "url": "https://x.com/ClaudeDevs/status/2132911536733602047",
+        "summary": "5973 likes: hides sensitive details on screen during streaming or demos—emails, IPs, billing, logins, API keys.",
+        "why": "We demo Claude sessions to clients; broadcast mode removes the manual redaction step and reduces the risk of leaking credentials."
+      },
+      {
+        "id": "2132935810953728406",
+        "title": "ChatGPT and Codex plugin count hits 25k",
+        "url": "https://x.com/OpenAIDevs/status/2132935810953728406",
+        "summary": "908 likes: 25k plugins for ChatGPT and Codex, up from 5k two months ago; new plugin analytics and publishing updates.",
+        "why": "Plugin growth signals an ecosystem maturing; analytics and publishing changes affect how we'd distribute our own agent tooling if we build plugins."
+      },
+      {
+        "id": "2132898547737796963",
+        "title": "Claude Code evals and hill climbing guide",
+        "url": "https://x.com/ClaudeDevs/status/2132898547737796963",
+        "summary": "1087 likes: guide to building evals and hill climbing on them with Claude Code, with five common pitfalls and fixes.",
+        "why": "We're building calibration evals for the wehshi panel; Claude's guide on eval design and iterative improvement is directly applicable."
+      }
+    ]
+  },
+  "closing": "Models section thin: only three items meet the rubric bar (Anthropic platform updates already covered yesterday). Research had strong coverage of agent memory and reasoning costs.",
+  "window": {
+    "since": "2026-12-15T04:30:49+00:00",
+    "until": "2026-12-16T04:30:49+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
