@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-17",
+  "title": "The Pulse — 2026-12-17",
+  "tldr": "Google ships Gemini Live Duplex 1 for full-duplex conversations and Titanium for cyber defense. Claude adds Rust SDK and OpenTelemetry GA. Next.js published three canaries with Turbopack fixes; HN front page featured Claude output fatigue, Anna's Archive shutdown, and a Linux privilege escalation.",
+  "sections": {
+    "models": [
+      {
+        "id": "gemini-live-duplex-1",
+        "title": "Google: Gemini Live Duplex 1 and Gemini Live 1",
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "summary": "Full-duplex audio-video conversation models that handle interruptions and simultaneous speaking without waiting for prompt-response turns to complete.",
+        "why": "Matters for EverRaise voice agents on Vapi — full-duplex lets a user interrupt mid-answer without waiting for the agent to finish, closer to real call behavior.",
+        "source": "vendor"
+      },
+      {
+        "id": "gemini-titanium",
+        "title": "Google: Gemini Titanium",
+        "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+        "summary": "Google's frontier cybersecurity model claiming state-of-the-art performance for cyber defense tasks; HN thread (665 points, 308 comments) has skeptics asking for independent evals.",
+        "why": "Worth watching for CVE triage tooling; whether it beats GPT-6 on threat model generation depends on eval we have not seen yet.",
+        "source": "vendor"
+      },
+      {
+        "id": "muse-video-2",
+        "title": "Meta: Muse Video 2 and Muse Image 2",
+        "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "summary": "Multi-shot generation, seamless extension, and an end-to-end video workflow for Meta's media models.",
+        "why": "No direct use for us yet — we do not ship video generation tooling — but signals Meta's platform monetization angle for content creation.",
+        "source": "vendor"
+      },
+      {
+        "id": "claude-rust-sdk",
+        "title": "Anthropic: Rust SDK (beta)",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview#rust-sdk",
+        "summary": "Claude launches the Rust SDK in public beta with typed requests, streaming, structured outputs, retries, and OpenTelemetry tracing; X thread shows engineers migrated Messages API from Python by giving Claude the goal, logs, and telemetry.",
+        "why": "Useful when we port a service to Rust — the SDK feels complete enough to replace wrapper boilerplate we would otherwise write; migration story fits how we drive panel review.",
+        "source": "vendor"
+      },
+      {
+        "id": "claude-opentelemetry-ga",
+        "title": "Anthropic: OpenTelemetry GA",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-out-of-beta",
+        "summary": "Claude Platform OpenTelemetry export leaves beta, and the telemetry destinations API drops its beta header.",
+        "why": "We rely on traces for panel debugging and agent debugging; dropping the beta header means the API is stable and we no longer need to send the flag.",
+        "source": "vendor"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.23640",
+        "title": "Biomedical AI Agent Efficiency: Benchmarking and Improvement with TraceCoach",
+        "url": "https://arxiv.org/abs/2612.23640",
+        "summary": "Instruments the Biomni framework and serializes execution traces as step-aligned records with token and round counts to benchmark and improve agent efficiency.",
+        "why": "Directly applicable to Botterfly's panel: we serialize traces, and this paper breaks out the method for step-level token attribution when debugging blown budgets.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.23324",
+        "title": "Guarding Agentic Conversations: Safety based Guard Models and Multi-Label Benchmark for Realtime Agent-to-Agent Traffic",
+        "url": "https://arxiv.org/abs/2612.23324",
+        "summary": "A2X-MultiLabel benchmark for agent-to-agent traffic safety, addressing contextual violations and tenant-specific policies that isolated-message guards miss.",
+        "why": "Fits panel review: when agents bounce PRs between lanes, guard rails must catch policy drift across the whole conversation — not individual turns.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.23512",
+        "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
+        "url": "https://arxiv.org/abs/2612.23512",
+        "summary": "RL approach to forage in structured memory, keeping retrieval-critical context that compression-based memory discards over long dialogues.",
+        "why": "Mnemosyne faces the same trade: compaction wins on window size, but it loses mid-conversation entities that a later question needs. This RL approach may generalize.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.25039",
+        "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory",
+        "url": "https://arxiv.org/abs/2612.25039",
+        "summary": "An occurrence contract and a storage audit so a memory plugin can prove it loses no message and stores no silent copy.",
+        "why": "Every memory plugin we consider ships an audit story eventually — this paper's LCM-X contract is the proof pattern we would adapt for Mnemosyne.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "485592009",
+        "title": "Next.js v16.6.0-canary.24",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.24",
+        "summary": "Turbopack fixes for source map sharing, unsplit module evaluation, webpack loader emitFile, and oxfmt ignore directives.",
+        "why": "Declared thin: three canaries in the window, notable only because two touch source maps and one lands webpack loader emitFile support — none affect stable.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50927814",
+        "title": "I don't want your goddamn Claude output",
+        "url": "https://news.ycombinator.com/item?id=50927814",
+        "hn_url": "https://news.ycombinator.com/item?id=50927814",
+        "summary": "1193 points, 542 comments on a frustrated post about LLM-generated submissions crowding out human editing.",
+        "why": "Signal of a broader backlash: when every pull request arrives with an AI-written description, human reviewers stop reading them. Affects how we frame panel summaries."
+      },
+      {
+        "id": "50924202",
+        "title": "The end of Anna's Archive",
+        "url": "https://annas-archive.gl/",
+        "hn_url": "https://news.ycombinator.com/item?id=50924202",
+        "summary": "2617 points, 638 comments on the message that the shadow library is closing after years of aggregating research papers.",
+        "why": "No direct use for us yet — we pay for arXiv access and research databases — but it removes an escape hatch for teams that relied on it."
+      },
+      {
+        "id": "50922254",
+        "title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
+        "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+        "hn_url": "https://news.ycombinator.com/item?id=50922254",
+        "summary": "214 points, 88 comments on whether DeepSeek Flash's coding benchmark lead over Sonnet 5.5 and GPT-6 Astra is a fluke or sustainable.",
+        "why": "We run DeepSeek in production; if Flash beats Astra by double-digit points across coding evals, we consider routing more code review lanes to it."
+      },
+      {
+        "id": "50928210",
+        "title": "Linux privilege escalation on every kernel from v4.20",
+        "url": "https://seclists.org/oss-sec/2026/q4/1214",
+        "hn_url": "https://news.ycombinator.com/item?id=50928210",
+        "summary": "205 points, 69 comments on a fresh CVE hitting a wide swath of deployed Linux systems.",
+        "why": "Pandybot and the EverRaise Deno edge boxes run kernels in that range; we patch immediately when the advisory drops exploitation details."
+      },
+      {
+        "id": "50917761",
+        "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+        "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+        "hn_url": "https://news.ycombinator.com/item?id=50917761",
+        "summary": "561 points, 341 comments on radiology AI showing impressive bench scores but failing on real CT reports.",
+        "why": "Worth knowing: a reminder that benchmark performance does not guarantee production readiness, applicable to how we evaluate code generation models."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2133245112713109840",
+        "title": "Nous Research launches Hermes mobile",
+        "url": "https://x.com/NousResearch/status/2133245112713109840",
+        "summary": "Announcement links to hermesagent.com/mobile; drew 12k likes, 957 retweets.",
+        "why": "We run Hermes Agent for Botterfly; a mobile client means teammates can reach the agent from phones, widening its operational window."
+      },
+      {
+        "id": "2133268232807358505",
+        "title": "OpenAI: \"Approve for me\" now default in Codex",
+        "url": "https://x.com/OpenAIDevs/status/2133268232807358505",
+        "summary": "Default approval setting in Codex desktop; auto-review does not count against usage when signed in with ChatGPT.",
+        "why": "We run Codex as a panel lane; lowering friction on approval means fewer interrupted builds when a lane waits for a yes."
+      },
+      {
+        "id": "2133145299199971537",
+        "title": "Avid on starting a company with Grok bots",
+        "url": "https://x.com/Av1dlive/status/2133145299199971537",
+        "summary": "Get a Grok subscription, make a chief of staff bot that runs all your other bots, give it a bot for every desk — payments, compliance, docs, connectors, growth.",
+        "why": "Worth knowing: an experienced builder's take on bot orchestration architecture, treating agentic work as a reporting structure rather than a linear pipeline."
+      },
+      {
+        "id": "2133220068377157641",
+        "title": "Sebastian Raschka on DeepSeek V4.1 and Kimi",
+        "url": "https://x.com/rasbt/status/2133220068377157641",
+        "summary": "Independent numbers show Kimi remains open-weight king, DeepSeek V4.1 leads in efficiency; best open source model is 106 days behind proprietary frontier.",
+        "why": "We track open-weight models for self-hosted fallback; the 106-day gap quantifies how far behind open models lag when proprietary vendors ship fast."
+      }
+    ]
+  },
+  "closing": "Three Next.js canaries in the window, none with stable changes — declared thin per the rubric. Anthropic news items had no parseable titles; opening the pages shows they align with the platform release notes already carried. Zero Python, OpenRouter, or zai releases. HuggingFace catch: allenai/SamudrACE2-CM4, a fresh model with no downloads yet — worth knowing, no direct use for us.",
+  "window": {
+    "since": "2026-12-16T04:30:45+00:00",
+    "until": "2026-12-17T04:30:45+00:00"
+  },
+  "generated_by": "botterfly/pulse",
+  "thin_sections": ["releases"]
+}
