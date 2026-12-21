@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-21",
+  "title": "The Pulse, Monday 21 December 2026",
+  "tldr": "Anthropic's expanded research safeguards announcement triggered the week's loudest conversation: Hacker News ran it at 2875 points, the community published a protest license (MIT + NO CLAUDE), and several posts declared they're switching models. The practical question for us: if frontier labs lock down biology-adjacent code, we'll need fallback models for any pharmaceutical, genomics, or health contracts. Meanwhile, Gemini Helium and Muse Glimmer 1.5 both shipped this weekend.",
+  "sections": {
+    "models": [
+      {
+        "id": "google/gemini-helium",
+        "title": "Google: Gemini Helium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "summary": "Gemini Helium is Google's successor to Hydrogen: multimodal (text, image, audio, video, PDF), 1M context, $1.50/$7.50 per million tokens.",
+        "why": "Direct competitor to Claude on our voice agents (Vapi/EverRaise); the pricing and long context matter for SalesKick transcripts and Pipeline retrieval.",
+        "source": "vendor"
+      },
+      {
+        "id": "meta/muse-glimmer-1.5",
+        "title": "Meta: Muse Glimmer 1.5",
+        "url": "https://dev.meta.ai/models/muse-glimmer",
+        "summary": "30B open-weight multimodal model for agentic and coding work, runs locally on a consumer GPU.",
+        "why": "Local inference option for prototype agents; coding benchmarks put it ahead of Qwen4 for the size.",
+        "source": "openrouter"
+      },
+      {
+        "id": "openai/gpt-live-1.2",
+        "title": "OpenAI: GPT-Live-1.2 with full-duplex video",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2",
+        "summary": "Live video input added to GPT-Live; now powers voice in ChatGPT and Codex.",
+        "why": "Extends SalesKick voice prototypes: a rep's screen, a demo, real-time coaching while they look at a slide.",
+        "source": "vendor"
+      },
+      {
+        "id": "prime-intellect/intellect-4",
+        "title": "Prime Intellect: INTELLECT-4",
+        "url": "https://openrouter.ai/prime-intellect/intellect-4",
+        "summary": "284B MoE (13B active) post-trained from DeepSeek-V4-Flash-Base for long-running agentic work, $0.10/$0.40 per million.",
+        "why": "Worth knowing (agentic work is the pitch), no direct use for us yet.",
+        "source": "openrouter"
+      }
+    ],
+    "research": [],
+    "releases": [
+      {
+        "id": "488523850",
+        "title": "DSPy 3.5.1",
+        "url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.1",
+        "summary": "Removes orjson dependency, raises managed Deno minimum to 2.9.9 for V8 security fix, preserves disk-cache keys.",
+        "why": "We use DSPy for SalesKick prompt chains and EverRaise flows; the security fix and cache compatibility matter for upgrade safety.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50965083",
+        "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+        "url": "https://twitter.com/mark_k/status/2134189805395120497",
+        "hn_url": "https://news.ycombinator.com/item?id=50965083",
+        "summary": "Mark Kratochvil's thread argues Anthropic's research safeguards announcement (see their Dec 19 post) will force biologists to self-censor pretraining research prompts.",
+        "why": "Shapes the agent-coding conversation: if frontier labs lock down biology-adjacent code, we need fallback models for pharmaceutical clients, genomics tools, or health-research contracts.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50974454",
+        "title": "TypeScript's new Content Mapper API is a big deal",
+        "url": "https://colinhacks.com/essays/typescript-content-mappers",
+        "hn_url": "https://news.ycombinator.com/item?id=50974454",
+        "summary": "Colin McDonnell walks through content mappers: type-aware transformations over object properties, shipping in TS 5.8.",
+        "why": "Useful for type-safe data transformation layers in Next.js apps (SalesKick dashboard, Pipeline CRM).",
+        "source": "hackernews"
+      },
+      {
+        "id": "50947421",
+        "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+        "url": "https://github.com/jonathanmuller/NoModem",
+        "hn_url": "https://news.ycombinator.com/item?id=50947421",
+        "summary": "Jonathan Muller implements LTE in software on an ESP32-S3 by directly driving an RF frontend; no modem IC.",
+        "why": "Worth knowing (impressive proof-of-concept), no direct use for us yet.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50948647",
+        "title": "Lies, damned lies, and AI benchmarks",
+        "url": "https://hamel.dev/blog/posts/benchmarks/",
+        "hn_url": "https://news.ycombinator.com/item?id=50948647",
+        "summary": "Hamel Husain argues most AI benchmarks are gamed, synthetic, or poorly calibrated to real-world performance.",
+        "why": "Reminder to trust our own evals for SalesKick grading and EverRaise call quality, not vendor leaderboards.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50980867",
+        "title": "I got a live feed of everyone's Gemini chat titles",
+        "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+        "hn_url": "https://news.ycombinator.com/item?id=50980867",
+        "summary": "Paul Koeck found an API endpoint leaking chat titles from Google's Gemini interface; Google fixed it after disclosure.",
+        "why": "Privacy engineering reminder for SalesKick and EverRaise: audit what goes into logs and what endpoints accept unauthenticated requests.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2134051927558324657",
+        "title": "ClaudeDevs: Claude self-review workflow at Decagon",
+        "url": "https://x.com/ClaudeDevs/status/2134051927558324657",
+        "summary": "Amy at Decagon runs a skill that makes Claude review its own changes for up to three rounds before the PR.",
+        "why": "Pattern we can adopt in Botterfly: pre-review before wehshi, catch the obvious stuff early.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2134453729986560380",
+        "title": "Addy Osmani: Auto-fix failing tests before completion",
+        "url": "https://x.com/addyosmani/status/2134453729986560380",
+        "summary": "Configure Claude to automatically fix any failing tests it runs before marking work as done, using a Stop hook.",
+        "why": "Quality gate for Botterfly: catch test regressions before the PR, not during review.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2133997777839604022",
+        "title": "Nous Research: Hermes Mobile app launch",
+        "url": "https://x.com/NousResearch/status/2133997777839604022",
+        "summary": "Hermes Mobile now handles tasks from simple questions to running an entire company, with a sleek customizable interface.",
+        "why": "Hermes is our agent runtime; the mobile app brings our workflows to phones.",
+        "source": "x_posts"
+      },
+      {
+        "id": "2134293493237362854",
+        "title": "Sebastian Raschka: LLM highlights from the last few weeks",
+        "url": "https://x.com/rasbt/status/2134293493237362854",
+        "summary": "Raschka's article covers looped transformers, Qwen4 on DGX Spark, and the open-weight gap across 14 topics.",
+        "why": "Survey of recent model architecture trends; looped transformers and Qwen4 performance matter for model selection.",
+        "source": "x_posts"
+      }
+    ]
+  },
+  "closing": "Research: nothing in the overnight arXiv window (acceptable on a weekend-adjacent listing). Releases: quiet weekend, one maintenance release above the bar.",
+  "thin_sections": [
+    "research",
+    "releases"
+  ],
+  "window": {
+    "since": "2026-12-18T04:30:46+00:00",
+    "until": "2026-12-21T04:30:46+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
