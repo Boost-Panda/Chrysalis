@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-22",
+  "title": "The Pulse, Tuesday 22 December 2026",
+  "tldr": "Anthropic dropped Claude Opus 5.6 and Sonnet 5.6, both stronger at coding and long-horizon agentic work. OpenAI announced Voyager, early access to its next leaps through partner research. Otherwise a quiet Saturday: releases were thin, Hacker News split between the Claude launch and complaints about the new refusal guardrails.",
+  "sections": {
+    "models": [
+      {
+        "id": "anthropic/claude-opus-5.6",
+        "title": "Claude Opus 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "summary": "Claude Opus 5.6 launched at the same price as 5.5 ($4/$20 per MTok); Anthropic reports a large jump in coding, visual reasoning, and self-verification.",
+        "why": "We run Opus for code review panels, editorial work, and complex multi-step builds; a jump in self-checking matters for autonomous workflows.",
+        "source": "vendor"
+      },
+      {
+        "id": "anthropic/claude-sonnet-5.6",
+        "title": "Claude Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "summary": "Claude Sonnet 5.6 launched alongside Opus at the same price as 5.5 ($2/$10 per MTok); Anthropic says it is more intelligent than Sonnet 5.5.",
+        "why": "Sonnet is the workhorse for SalesKick grading agents and Vapi call scripts; a capability bump at no price change helps margins.",
+        "source": "vendor"
+      },
+      {
+        "id": "openai/gpt-6.2-cyber",
+        "title": "OpenAI GPT-6.2 Cyber",
+        "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+        "summary": "OpenAI released GPT-6.2 Cyber for authorized security research, vulnerability review, and binary reverse engineering through Daybreak Red early access.",
+        "why": "Worth knowing, no direct use for us yet.",
+        "source": "vendor"
+      },
+      {
+        "id": "subquadratic/subq-savant-1.5",
+        "title": "Subquadratic SubQ Savant 1.5",
+        "url": "https://openrouter.ai/subquadratic/subq-savant-1.5",
+        "summary": "Subquadratic launched SubQ Savant 1.5, a 4M-token reasoning model at $0.05/$0.25 per MTok on OpenRouter.",
+        "why": "Long-context retrieval at this price could replace Pinecone legs in Pipeline's Mackinac legislative research if the quality holds.",
+        "source": "openrouter"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.30095",
+        "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+        "url": "https://arxiv.org/abs/2612.30095",
+        "summary": "IMPRINT argues that cosine similarity over mean-pooled embeddings is the bottleneck in conversational memory, not the memory structure; rare user-specific identifiers get averaged out.",
+        "why": "Mnemosyne and every EverRaise agent uses dense retrieval; if the claim holds, we need to test hybrid or exact-match layers for identifiers.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.30797",
+        "title": "DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents",
+        "url": "https://arxiv.org/abs/2612.30797",
+        "summary": "DUAL-AudioBench benchmarks whether a voice agent's belief state stays synchronized with reality when a call pauses and the caller returns minutes later.",
+        "why": "EverRaise agents run on Vapi with mid-call holds; if belief-state drift is the error source, we need explicit state snapshots, not just turn memory.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.30744",
+        "title": "Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic",
+        "url": "https://arxiv.org/abs/2612.30744",
+        "summary": "Caesura addresses bursty traffic TTFT SLO violations in serving engines like SGLang; out-of-order prefill scheduling cuts head-of-line blocking.",
+        "why": "Worth knowing when Vapi or our own serving hits burst load; no immediate action.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.29580",
+        "title": "Cannot Forget, Cannot Stop: Rounding to Nearest Stalls the Recurrent State of Hybrid Reasoning Models",
+        "url": "https://arxiv.org/abs/2612.29580",
+        "summary": "Rounding recurrent-state tensors to bf16 to save memory makes reasoning models hit the token limit more often; accuracy drops by up to 9 points on math competitions.",
+        "why": "If we serve reasoning models ourselves or tune vLLM, keep recurrent state at fp32; the memory trade-off eats accuracy.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "490806065",
+        "title": "LangChain Core 1.9.6",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.6",
+        "summary": "LangChain Core 1.9.6 stopped re-sending run inputs when a traced run ends and added Python 3.15 support; performance fix for high-volume tracing.",
+        "why": "We use LangChain in SalesKick pipeline tracing; this cuts Langfuse bandwidth on long runs.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "50995718",
+        "title": "Opus 5.6 and Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "hn_url": "https://news.ycombinator.com/item?id=50995718",
+        "summary": "Anthropic's Opus 5.6 and Sonnet 5.6 announcement topped Hacker News with 1070 points and 1214 comments.",
+        "why": "The launch thread is the temperature check on how developers receive the new models; refusal behavior dominated the comments.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50999227",
+        "title": "\"I can't give you that tokenizer\"",
+        "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+        "hn_url": "https://news.ycombinator.com/item?id=50999227",
+        "summary": "A Claude 5.6 conversation where the model refused to share its tokenizer details hit 1222 points; the title quotes the refusal.",
+        "why": "Refusal creep affects prompt engineering and tool workflows; if Opus 5.6 blocks benign technical queries, we need fallback paths.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50990681",
+        "title": "OpenAI Voyager",
+        "url": "https://openai.com/index/voyager/",
+        "hn_url": "https://news.ycombinator.com/item?id=50990681",
+        "summary": "OpenAI announced Voyager, a program giving companies and researchers access to the next major leaps in AI capabilities; 577 points, 401 comments.",
+        "why": "Worth knowing when we evaluate stepping beyond API access for research or custom training.",
+        "source": "hackernews"
+      },
+      {
+        "id": "50992330",
+        "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "hn_url": "https://news.ycombinator.com/item?id=50992330",
+        "summary": "JFrog Research found 4,000 malicious agent skills on skills.sh delivering a Windows infostealer; 290 points.",
+        "why": "We allow Hermes to load skills by name; this is the supply-chain attack the rubric warned about — vet every external skill before loading.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2135099285721289000",
+        "title": "2x Claude usage until Jan 3",
+        "url": "https://x.com/ClaudeDevs/status/2135099285721289000",
+        "summary": "Anthropic announced 2x usage limits until Jan 3 for Pro, Max, Ultra, and Team accounts created before Dec 21, 10am PT.",
+        "why": "We're on team accounts; this doubles our sprint capacity through the holidays if the plan qualifies.",
+        "source": "x"
+      },
+      {
+        "id": "2135116570699657491",
+        "title": "Getting the most out of Opus 5.6",
+        "url": "https://x.com/ClaudeDevs/status/2135116570699657491",
+        "summary": "Anthropic published a prompting guide for Opus 5.6: hand it the full problem and a way to check its own work, then let it run.",
+        "why": "Our wehshi panel and autonomous builds need this pattern; prompts written for 5.5 may under-utilize 5.6.",
+        "source": "x"
+      },
+      {
+        "id": "2135053639202844831",
+        "title": "Mistral 5 benchmarks",
+        "url": "https://x.com/MistralAI/status/2135053639202844831",
+        "summary": "Mistral announced that Mistral 5 sets a new Pareto frontier on Artificial Analysis and Agent Arena indices and ranks #1-2 for open models on enterprise work.",
+        "why": "Worth knowing when we evaluate open-weight alternatives for on-prem or cost control.",
+        "source": "x"
+      },
+      {
+        "id": "2135110060615356871",
+        "title": "Voxtral 3.1 multilingual transcription",
+        "url": "https://x.com/MistralAI/status/2135110060615356871",
+        "summary": "Mistral introduced Voxtral 3.1, multilingual transcription and speech models for EU/US/on-prem deployment.",
+        "why": "EverRaise transcription runs through Vapi; if data residency becomes a blocker, Voxtral is the fallback.",
+        "source": "x"
+      }
+    ]
+  },
+  "closing": "Python, Node, Next.js, DSPy, and Langfuse had no releases in the window. Hugging Face orgs were quiet.",
+  "window": {
+    "since": "2026-12-21T04:30:46+00:00",
+    "until": "2026-12-22T04:30:46+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
