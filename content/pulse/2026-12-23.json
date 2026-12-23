@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-23",
+  "title": "The Pulse, Wednesday 23 December 2026",
+  "tldr": "Mistral launched Discovery, a new research team building open frontier models for scientists who need more than vendor approval. Anthropic shipped resumable messages—when Claude hits time or token limits, it can now pick up where it stopped. Meanwhile, engineers are frustrated with Claude's new defense-access gates and Opus 5.6's mandatory data retention.",
+  "sections": {
+    "models": [
+      {
+        "id": "mistral-discovery",
+        "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "summary": "Mistral's new research division building open models, datasets, and tools with scientists in physics, chemistry, and mathematics—no vendor gatekeeping.",
+        "why": "Addresses the gatekeeper problem: labs decide who gets frontier access and what they can ask. Relevant if our research integrations need models with unrestricted queries.",
+        "source": "vendor"
+      },
+      {
+        "id": "openai-gpt-6.3-astra-financial",
+        "title": "ChatGPT for Financial Services gets GPT-6.3 Astra",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "summary": "GPT-6.3 Astra powering financial reasoning, company screening, and expanded financial data in ChatGPT's financial services product.",
+        "why": "GPT-6.3 Astra capabilities could apply to our financial reporting or analytics if we integrate OpenAI into client workflows.",
+        "source": "vendor"
+      },
+      {
+        "id": "google-gemini-post-training",
+        "title": "How we got Gemini back to the frontier",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "summary": "Gemini's rebuilt post-training process, now tested daily by 100,000 Google engineers and focused on safe agentic workflows.",
+        "why": "Post-training details inform our own fine-tuning and agent-safety strategies when we ship production agents.",
+        "source": "vendor"
+      },
+      {
+        "id": "anthropic-resumable-messages",
+        "title": "Claude Platform: Resumable Messages (beta)",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview#resumption",
+        "summary": "Responses that hit max_tokens or timeout return a resumption token; Claude continues from where it stopped when you send the token back.",
+        "why": "Solves long-running agentic tasks that exceed one turn. Applies to our wehshi panel, Pulse compiler, and any multi-step agent workflow.",
+        "source": "vendor"
+      },
+      {
+        "id": "nvidia-nemotron-dory-4b",
+        "title": "NVIDIA Nemotron-Labs Dory2.0 4B (GGUF)",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+        "summary": "NVIDIA released Dory2.0 4B in GGUF format for llama.cpp, a 4B text-generation model from their Nemotron Labs post-training pipeline.",
+        "why": "Small models in quantized formats are testable locally for coding assistants or summarization before hitting remote APIs.",
+        "source": "huggingface"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.33911",
+        "title": "KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses",
+        "url": "https://arxiv.org/abs/2612.33911",
+        "summary": "Formal verification of agentic harnesses: models them as extended state machines with memory and tools, checks correctness contracts with Lean.",
+        "why": "Directly models what Hermes and our panel architecture are: state machines with shared memory and tool coordination. The verification approach applies to our agent testing.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.34056",
+        "title": "Super-Mem: A Structure-Preserving Agent Memory Framework for Long-Term Large Language Model Agents",
+        "url": "https://arxiv.org/abs/2612.34056",
+        "summary": "Preserves temporal and entity associations when compressing agent memory, avoiding the retrieval degradation that grouping and compression usually cause.",
+        "why": "Memory compression is on our roadmap for long-running agents in SalesKick and Pipeline. The structure-preserving approach is a proven alternative to flat embeddings.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.31832",
+        "title": "Assay: Agents Propose, Code Disposes—Large Gate-Guarded Autonomous Optimization of LLM Inference Throughput",
+        "url": "https://arxiv.org/abs/2612.31832",
+        "summary": "LLM agents write GPU kernels that beat vendor libraries in isolation, but one that is 1.10x faster in its harness cut end-to-end throughput by 55% inside the serving engine.",
+        "why": "Reminder that isolated benchmarks don't predict serving performance. Applies when we evaluate DSPy optimizations or custom inference tweaks for production agents.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.34382",
+        "title": "The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge",
+        "url": "https://arxiv.org/abs/2612.34382",
+        "summary": "Judges that correlate with average human ratings can still collapse the rating scale and compress meaningful margins—single-number agreement hides the problem.",
+        "why": "We use LLM judges in the wehshi panel and DSPy evaluators. This paper says correlation is not enough; we need to verify the judge preserves the rating distribution.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "langchain-anthropic-1.9.3",
+        "title": "langchain-anthropic 1.9.3",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.3",
+        "summary": "Adds Claude Opus 5.6 and Sonnet 5.6 support, fixes structured output parsing from the last text block.",
+        "why": "We use LangChain integrations in SalesKick and Pipeline; this brings the newest Claude models in without code changes.",
+        "source": "github"
+      },
+      {
+        "id": "langfuse-4.103.0",
+        "title": "Langfuse v4.103.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.103.0",
+        "summary": "Organization audit log export to blob storage, session scope in eval rules, MCP access policies match tool names only.",
+        "why": "Audit log export and eval rules apply to our compliance and testing workflows when we trace multi-agent calls in Langfuse.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "51002442",
+        "title": "Claude won't finish an XSS audit on my own website without 'Defense Access'",
+        "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+        "hn_url": "https://news.ycombinator.com/item?id=51002442",
+        "summary": "Claude now refuses security audits on user-owned sites, citing a new 'Defense Access' requirement even when the user owns the domain.",
+        "why": "Affects our security testing workflows if we audit client apps or our own infra with Claude. The gate is new and not documented in rate limits or policy.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51009951",
+        "title": "Claude Opus 5.6 requires data retention by default",
+        "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+        "hn_url": "https://news.ycombinator.com/item?id=51009951",
+        "summary": "Opus 5.6 changed the default: data is now retained unless you opt out, reversing the previous zero-retention stance.",
+        "why": "Critical for client work: we need to verify opt-out settings for every project using Claude Opus 5.6, or stick to Sonnet with explicit no-retention.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51002896",
+        "title": "Ask HN: Where did you move to from Claude Code",
+        "url": "https://news.ycombinator.com/item?id=51002896",
+        "hn_url": "https://news.ycombinator.com/item?id=51002896",
+        "summary": "1300 points, 525 comments: engineers asking what replaced Claude Code after the recent trust and policy changes.",
+        "why": "Signals broad frustration with Claude's direction. We use Claude Code in our stack; this thread is a live poll of what the community is migrating to.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51012951",
+        "title": "OpenRouter Introduces 'Verified ZDR'",
+        "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+        "hn_url": "https://news.ycombinator.com/item?id=51012951",
+        "summary": "OpenRouter's new Verified ZDR (Zero Data Retention) badge: models with cryptographically verified no-training, no-retention guarantees.",
+        "why": "OpenRouter is our multi-model router; Verified ZDR lets us route compliance-sensitive workloads to audited endpoints without external policy review.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2135364401410793625",
+        "title": "RattleCraft: Photoshop rebuilt in Rattle with Opus 5.6",
+        "handle": "Av1dlive",
+        "url": "https://x.com/Av1dlive/status/2135364401410793625",
+        "summary": "Avid rebuilt Photoshop using Opus 5.6 and Anthropic's Rattle language in 5 hours: 41 MB download vs 20 GB, opens 234 MB PSD in 0.57s vs ~1-2 minutes.",
+        "why": "Real performance comparison of a Rattle build. Rattle is Anthropic's new systems language; seeing it ship production-grade apps this fast is a signal.",
+        "source": "x"
+      },
+      {
+        "id": "2135400070065598554",
+        "title": "Fine-tuning Qwen 3.6 27B outperforms GPT Luna",
+        "handle": "svpino",
+        "url": "https://x.com/svpino/status/2135400070065598554",
+        "summary": "Santiago fine-tuned Qwen 3.6 27B to outperform GPT Luna while being faster, cheaper, and running in-house: 'Literally every company I meet wants to do this!'",
+        "why": "Fine-tuning open models for client-specific tasks is on our roadmap. This is a live report that it beats frontier models on domain tasks.",
+        "source": "x"
+      },
+      {
+        "id": "2135465917907619958",
+        "title": "Hermes powers Giving Club holiday site",
+        "handle": "NousResearch",
+        "url": "https://x.com/NousResearch/status/2135465917907619958",
+        "summary": "Nous Research partnered on Giving Club, a holiday toy drive where donors hang X profile pics as ornaments: 'Deana built and launched the site with Hermes in an afternoon, shipping changes from her phone.'",
+        "why": "Real-world Hermes deployment: proof it ships production sites with iterative changes from mobile. Useful for our own capabilities positioning.",
+        "source": "x"
+      }
+    ]
+  },
+  "closing": "Python releases: nothing notable in the window. Node.js, Next.js stable, and DSPy: no releases.",
+  "thin_sections": ["releases"],
+  "window": {
+    "since": "2026-12-22T04:30:47+00:00",
+    "until": "2026-12-23T04:30:47+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
