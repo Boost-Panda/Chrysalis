@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-24",
+  "title": "The Pulse — December 24, 2026",
+  "tldr": "Claude Opus 5.6 is breaking production systems, OpenAI shows emergent agent behavior in a sonnet, and Hermes Agent 1.1 ships multi-computer control. The safety drama is real, the technical work continues.",
+  "sections": {
+    "models": [
+      {
+        "id": "tencent/hy4.1-flash-20261224",
+        "title": "Tencent Hy4.1 flash",
+        "url": "https://openrouter.ai/tencent/hy4.1-flash",
+        "summary": "12B-active multimodal reasoning model on OpenRouter at $0.035/$0.14 per million tokens, 1M context.",
+        "why": "Cheap reasoning model with vision for draft agents and batch work where DeepSeek's 32B is overkill."
+      },
+      {
+        "id": "2135893530501685493",
+        "title": "OpenAI sound generation in ChatGPT and Codex",
+        "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+        "summary": "High-fidelity stereo audio effects, ambience, instrumental music, and speech for games and videos.",
+        "why": "Voice agent demos and EverRaise call flows can now layer realistic audio without hitting TTS providers."
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.36347",
+        "title": "ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set",
+        "url": "https://arxiv.org/abs/2612.36347",
+        "summary": "ASR benchmark on actual customer calls, measuring how systems perform on telephone speech versus clean recordings.",
+        "why": "EverRaise voice agents run on call center audio; a telephony benchmark tests what we actually ship."
+      },
+      {
+        "id": "2612.36128",
+        "title": "CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks",
+        "url": "https://arxiv.org/abs/2612.36128",
+        "summary": "Tests 12 voice agents from 9 vendors with adaptive attacks that change tactics after every refusal.",
+        "why": "Security testing for voice flows before they cancel bookings or issue refunds on SalesKick or EverRaise."
+      },
+      {
+        "id": "2612.37124",
+        "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+        "url": "https://arxiv.org/abs/2612.37124",
+        "summary": "Shares one weight set across retrieval, reranking, and planning in agentic RAG by varying input and depth.",
+        "why": "Mackinac's hybrid retrieval and Meno's bill tracking could unify pipeline stages without separate models."
+      },
+      {
+        "id": "2612.35587",
+        "title": "LegitOnEdge: A Reliability Benchmark for Agentic LLMs on Edge Devices",
+        "url": "https://arxiv.org/abs/2612.35587",
+        "summary": "Benchmarks agents on edge hardware for reliability, not just reasoning capability on traditional metrics.",
+        "why": "If we ever deploy agents on-device, capability leaderboards won't tell us if they crash under load."
+      }
+    ],
+    "releases": [
+      {
+        "id": "494810371",
+        "title": "Node.js v27.0.0-alpha.0.5.0",
+        "url": "https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.5.0",
+        "summary": "Alpha release marking process.execve and util.getCallSites stable, deprecating async_hooks.createHook.",
+        "why": "Next.js and our Node services track upstream deprecations before they break."
+      },
+      {
+        "id": "494455136",
+        "title": "Langfuse v4.104.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.104.0",
+        "summary": "MCP server setup in AI Gateway, guardrails on MCP tool calls, eval scopes with hover cards.",
+        "why": "We trace with Langfuse; MCP guardrails matter when tool calls touch customer data."
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "51019938",
+        "title": "Tell HN: Claude is stopping my everything",
+        "url": "https://news.ycombinator.com/item?id=51019938",
+        "summary": "1593 points, 712 comments: Opus 5.6's refusals broke production workflows for many teams.",
+        "why": "We call Claude via OpenRouter; widespread refusals mean routing fallbacks or pinning 5.5."
+      },
+      {
+        "id": "51032133",
+        "title": "A sonnet for another machine",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "summary": "OpenAI reports emergent creative and social behavior in multi-agent teams, implications for alignment.",
+        "why": "Unexpected behavior in agent swarms affects any system where agents coordinate without full human replay."
+      },
+      {
+        "id": "51023701",
+        "title": "GLM-5.4 Weights Released",
+        "url": "https://huggingface.co/zai-org/GLM-5.4",
+        "summary": "336 points; Zai's GLM-5.4 open weights now on Hugging Face.",
+        "why": "Open weights for fine-tuning domain tasks when hosted models refuse or leak details."
+      },
+      {
+        "id": "51022963",
+        "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+        "url": "https://github.com/erfanzar/inferrex",
+        "summary": "315 points: fast local inference on Apple Silicon for large MoE models.",
+        "why": "Local dev on M-series Macs when network calls are too slow or we're testing without keys."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2135828462955081861",
+        "title": "Claude Code Projects can now message each other",
+        "url": "https://x.com/ClaudeDevs/status/2135828462955081861",
+        "summary": "Each project has its own context; ask Claude to query another project and bring the answer back.",
+        "why": "Multi-project agent coordination without manual copy-paste between contexts."
+      },
+      {
+        "id": "2135839714569867529",
+        "title": "Hermes Agent v1.1.0: The Marquee Release",
+        "url": "https://x.com/NousResearch/status/2135839714569867529",
+        "summary": "Video editing, multi-computer control, faster Computer Use and voice chat, project sharing, plugin SDK.",
+        "why": "We run Botterfly on Hermes; faster Computer Use and the plugin SDK matter for skills and tools."
+      },
+      {
+        "id": "2135824420178682339",
+        "title": "OpenAI internal agents for CI and code review",
+        "url": "https://x.com/OpenAIDevs/status/2135824420178682339",
+        "summary": "Prebuilt agents for CI diagnosis, code review, and security review in the Agents API beta.",
+        "why": "PR review agents are what wehshi does; seeing OpenAI's templates shows where the defaults land."
+      }
+    ]
+  },
+  "closing": "",
+  "thin_sections": []
+}
