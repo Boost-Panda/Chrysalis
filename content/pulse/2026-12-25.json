@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-25",
+  "title": "The Pulse — December 25, 2026",
+  "tldr": "Christmas came light on announcements but heavy on agent research: memory systems that adapt to drift, verifiers that learn their own soundness, and benchmarks for where agents actually fail. Nvidia said they're building frontier models, OpenAI banned music composition in Codex, and Mistral shipped harness improvements for their coding agents.",
+  "sections": {
+    "models": [],
+    "research": [
+      {
+        "id": "2612.39079",
+        "title": "Causal Hypergraph Memory for Self-Evolving Multimodal Multilingual Agentic RAG",
+        "url": "https://arxiv.org/abs/2612.39079",
+        "summary": "Multimodal multilingual RAG that uses hypergraph memory to capture higher-order relationships and adapts knowledge dynamically, targeting low-resource languages.",
+        "why": "Memory that evolves as the agent works applies to SalesKick's nurturing agents and EverRaise's multilingual flows when context shifts mid-campaign."
+      },
+      {
+        "id": "2612.38409",
+        "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+        "url": "https://arxiv.org/abs/2612.38409",
+        "summary": "External memory cards help agents reuse domain rules and tool conventions, but local drift breaks them silently—this paper detects when experience stops applying.",
+        "why": "API contracts and policy rules drift in production. Detecting stale memory before it causes failures applies to agents that run long enough to outlive their own assumptions."
+      },
+      {
+        "id": "2612.39507",
+        "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+        "url": "https://arxiv.org/abs/2612.39507",
+        "summary": "Benchmarks with ~94% accurate verifiers: official rankings are noisy, and optimization can chase mirage gains when the judge is wrong.",
+        "why": "We optimize DSPy pipelines and wehshi panel prompts against eval metrics. If the judge is off, we're tuning to noise."
+      },
+      {
+        "id": "2612.39510",
+        "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor",
+        "url": "https://arxiv.org/abs/2612.39510",
+        "summary": "Generating verifiers without ground truth by grounding proposed verifiers for soundness and expanding coverage to unseen cases.",
+        "why": "DSPy assertions and wehshi checks are hand-written verifiers. Learned verifiers that expand their own coverage could automate guard-rail generation."
+      },
+      {
+        "id": "2612.38051",
+        "title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics",
+        "url": "https://arxiv.org/abs/2612.38051",
+        "summary": "MAS-Babel, an open-source library of multi-agent architectures; compares whether multi-agent setups outperform single reasoning models in science research.",
+        "why": "We run multi-agent panels for PR review. This benchmark tests whether the complexity is worth it."
+      }
+    ],
+    "releases": [
+      {
+        "id": "496710136",
+        "title": "Next.js v16.6.0-canary.35",
+        "url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.35",
+        "summary": "Canary: server performance fast paths, Switchyard under Go's race detector, React 18 Turbopack tests moved to nightly.",
+        "why": "Canary-only: relevant only if we're tracking server fast paths or the Turbopack+React 18 compatibility story. Stable releases land here."
+      },
+      {
+        "id": "495954519",
+        "title": "Langfuse v4.105.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.105.0",
+        "summary": "Environment filter persisted in URL, home page at-a-glance chart, MCP guardrails per model, and dashboard search from the ask box.",
+        "why": "We trace multi-agent workflows with Langfuse. Environment filters and dashboard search improve navigation when runs span deployments."
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "51036170",
+        "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+        "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+        "summary": "1129 points, 690 comments: Nvidia is building and releasing frontier AI models, not just chips.",
+        "why": "Changes the model landscape: Nvidia's models will run on Nvidia hardware with tight optimization. Matters for our stack if Nvidia models land on OpenRouter or beat pricing."
+      },
+      {
+        "id": "51033885",
+        "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+        "url": "https://www.fermionresearch.com/research/neutrino-2/",
+        "summary": "719 points, 330 comments: 26B reasoning model compressed to 4.8 GB, claims frontier performance on constrained hardware.",
+        "why": "Compressed reasoning models run locally in dev or on-device. Useful for agents that need offline reasoning or cost-sensitive batch work."
+      },
+      {
+        "id": "51042083",
+        "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+        "url": "https://github.com/openai/codex/issues/70477",
+        "summary": "469 points, 201 comments: Codex refuses music composition requests even when framed as code generation.",
+        "why": "Policy changes that break established workflows. Affects any client using Codex for creative output, and signals vendor refusal scope creep."
+      },
+      {
+        "id": "51041924",
+        "title": "Backdoor in upstream anacron since Dec 2025",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+        "summary": "402 points, 108 comments: upstream anacron backdoor discovered a year after insertion.",
+        "why": "Supply chain reminder: even low-profile upstream packages get backdoored. Applies to our CI and system dependencies."
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2136113685974421903",
+        "title": "Mistral releases better Vibe harness for coding agents",
+        "url": "https://x.com/MistralAI/status/2136113685974421903",
+        "summary": "One week after Mistral 5, improved harness scores: Nano 31→42, Flash 43→47 on Artificial Analysis Coding Agent Index.",
+        "why": "Harness matters as much as model weights. We build agent harnesses; seeing Mistral iterate on theirs shows where gains come from."
+      },
+      {
+        "id": "2136153852248485997",
+        "title": "François Chollet: agents miss the big-picture process for invention",
+        "url": "https://x.com/fchollet/status/2136153852248485997",
+        "summary": "Current agents are good at every sub-task required by invention but terrible at invention itself—they're missing the big-picture process.",
+        "why": "Describes what we see: agents execute steps but struggle to invent the plan. Affects how we frame agentic work and where we still need humans."
+      },
+      {
+        "id": "2136133192197591102",
+        "title": "Hermes Agent everywhere",
+        "url": "https://x.com/NousResearch/status/2136133192197591102",
+        "summary": "Hermes Agent mobile is live at hermesagent.com/mobile.",
+        "why": "We run Botterfly on Hermes. Mobile support means agent work from anywhere, including deploy approvals and issue triage on the go."
+      }
+    ]
+  },
+  "closing": "Models, Python, vendor feeds: nothing notable in the window. Christmas Day was quiet on announcements, busy on research.",
+  "thin_sections": ["models"]
+}
