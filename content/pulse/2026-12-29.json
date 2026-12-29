@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-29",
+  "title": "The Pulse — Tuesday 29 December 2026",
+  "tldr": "Major security week: Anthropic pulled malware-scanning code that was secretly fingerprinting devices (official response posted Saturday), Mistral disclosed a Vibe Sandbox breach and asked users to rotate credentials, and Ansible Galaxy suffered a supply-chain compromise. OpenAI launched Codex Cloud's iPhone-on-iPhone dev environment, and LangChain Core 1.9.8 landed with message-dict field fixes.",
+  "sections": {
+    "models": [],
+    "research": [],
+    "releases": [
+      {
+        "id": "501744024",
+        "title": "LangChain Core 1.9.8",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8",
+        "summary": "Maintenance release fixing declared message fields when converting message dicts.",
+        "why": "We use LangChain for agent tool definitions and conversation chaining; message-dict conversion bugs can silently drop context in multi-turn flows.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "51086611",
+        "title": "Anthropic is stealing researchers' work and banning their accounts?",
+        "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+        "hn_url": "https://news.ycombinator.com/item?id=51086611",
+        "summary": "Twitter thread (1,913 points, 554 comments) alleging Anthropic removed research data and banned accounts, the second wave of the weekend's trust crisis.",
+        "why": "The weekend escalation matters for us: our agent work depends on vendor trust and verifiable audit trails; this is a forcing function to instrument Botterfly's own edit logs.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51093837",
+        "title": "Time to DeClaude",
+        "url": "https://de-claude.net/",
+        "hn_url": "https://news.ycombinator.com/item?id=51093837",
+        "summary": "Community response site (1,416 points, 313 comments) cataloging alternatives to Claude Desktop after the malware-scanning controversy.",
+        "why": "Shows migration velocity when trust breaks; relevant to our own stack decisions and to advising clients on vendor lock-in risks.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51093851",
+        "title": "Check if Claude Desktop's hidden device check ran on your computer",
+        "url": "https://github.com/LayoutXML/Umber-Finch-check",
+        "hn_url": "https://news.ycombinator.com/item?id=51093851",
+        "summary": "Open-source scanner (786 points, 281 comments) to detect Anthropic's removed anti-fraud fingerprinting code on local machines; Anthropic's official response confirmed the code was pulled.",
+        "why": "Direct relevance: we run Claude Desktop on dev boxes; this tool checks whether the scanning code ran here before Anthropic pulled it.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51093501",
+        "title": "Linux man-pages are no longer maintained due to lack of funding",
+        "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+        "hn_url": "https://news.ycombinator.com/item?id=51093501",
+        "summary": "LWN thread (691 points, 333 comments) on the Linux man-pages project suspending maintenance after funding dried up.",
+        "why": "Infrastructure maintenance is a planning problem; this is a wake-up call for dependencies we vendor or self-host.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51090466",
+        "title": "Major breach of Ansible's official registry",
+        "url": "https://lava.security/blog/ansible-galaxy-compromise",
+        "hn_url": "https://news.ycombinator.com/item?id=51090466",
+        "summary": "Lava Security report (497 points, 126 comments) on a supply-chain attack that compromised Ansible Galaxy, the official role and collection registry.",
+        "why": "We use Ansible on client infrastructure; registry compromise means every role pull needs hash verification until the breach window is mapped.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2137619257206976604",
+        "title": "OpenAI Codex Cloud: build and preview iPhone apps from your iPhone",
+        "url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+        "summary": "OpenAI announced Codex Cloud now supports iPhone app dev on mobile: describe, preview, and iterate without Xcode setup (21,311 likes, 1,815 retweets).",
+        "why": "On-device dev without Xcode bridges the gap for prototyping on-the-go; worth trying for client demos on Pipeline's EverRaise and Life International mobile work.",
+        "source": "x"
+      },
+      {
+        "id": "2137610298194338241",
+        "title": "Nous Research: Take the wheel",
+        "url": "https://x.com/NousResearch/status/2137610298194338241",
+        "summary": "Nous Research teaser linking hermesagent.com (1,320 likes, 109 retweets).",
+        "why": "We run Hermes Agent for Botterfly; a new Nous announcement could mean feature or model updates worth checking.",
+        "source": "x"
+      },
+      {
+        "id": "2137689281598775704",
+        "title": "François Chollet: symbolic learning will replace deep learning",
+        "url": "https://x.com/fchollet/status/2137689281598775704",
+        "summary": "Chollet predicts symbolic learning will replace gradient-based parametric learning, making AI orders of magnitude more data- and compute-efficient (1,289 likes, 109 retweets).",
+        "why": "Long-term bet; irrelevant to this quarter's work but a marker for where research attention is moving.",
+        "source": "x"
+      },
+      {
+        "id": "2137562319932498005",
+        "title": "Sebastian Raschka: GQA is still the most popular attention choice",
+        "url": "https://x.com/rasbt/status/2137562319932498005",
+        "summary": "Analysis of open-weight LLM releases: GQA remains dominant for smaller models, MLA increasingly preferred for the largest (868 likes, 99 retweets).",
+        "why": "Worth knowing for model selection and cost-control work; GQA vs MLA is a performance vs memory tradeoff we may hit when choosing open models.",
+        "source": "x"
+      }
+    ]
+  },
+  "closing": "Models: no releases on OpenRouter or vendor announcements in the 24-hour window. Research: no arXiv papers in the overnight window (Saturday listing). Both are typical for a weekend.",
+  "thin_sections": ["models", "research"],
+  "window": {
+    "since": "2026-12-28T04:30:45+00:00",
+    "until": "2026-12-29T04:30:45+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
