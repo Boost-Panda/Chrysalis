@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-30",
+  "title": "The Pulse — Wednesday 30 December 2026",
+  "tldr": "Google's year-end recap of 60 announcements (including Gemini 4 and Gemini Omni) went live alongside 26 research papers on agentic workflows: memory management, RAG audit frameworks, and batch inference optimization dominated the overnight listing. A 26-year glibc bug that gives root without a password made the rounds on HN, and OpenAI demoed GPT-6.3 Astra doing real-time sound generation for virtual worlds.",
+  "sections": {
+    "models": [
+      {
+        "id": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+        "title": "60 of our biggest announcements in 2026",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+        "summary": "Google's year-end recap of launches including Gemini 4, Gemini Omni, and Pixel 11.",
+        "why": "Catalog of what shipped this year from a major vendor; useful checkpoint for model capabilities we can now reach via OpenRouter and what clients are benchmarking against.",
+        "source": "vendor"
+      }
+    ],
+    "research": [
+      {
+        "id": "2612.43880",
+        "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+        "url": "https://arxiv.org/abs/2612.43880",
+        "summary": "ProvGauge: open-source audit that tests whether RAG questions are answerable without retrieval, whether the judge grades incorrectly, and whether comparisons give different token budgets.",
+        "why": "Direct fit: we build RAG for EverRaise, Mackinac, and Meno; this audit catches the eval traps we hit (questions that leak the answer, bad judges).",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.44151",
+        "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+        "url": "https://arxiv.org/abs/2612.44151",
+        "summary": "Proposes structured pointer-based memory compilation for long-horizon agents to preserve state structure and causality without flat retrieval's information loss.",
+        "why": "Memory management for multi-step agents is an unsolved problem in Botterfly; structured pointers vs prose summaries is the tradeoff we keep hitting.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.43420",
+        "title": "FloodGate: Request Reordering and Throttled Admission for Offline LLM Batch Inference",
+        "url": "https://arxiv.org/abs/2612.43420",
+        "summary": "Offline batch jobs (synthetic data, eval, distillation) care only about throughput but current engines schedule them with online-serving knobs; FloodGate reorders and throttles admission for better batch performance.",
+        "why": "Synthetic data generation and eval pipelines are batch work; this is a vLLM scheduling problem we'll hit when batch volume justifies a dedicated run mode.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.44512",
+        "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+        "url": "https://arxiv.org/abs/2612.44512",
+        "summary": "On-device LLM quantization degrades accuracy at low bit widths; QUESO keeps residuals alongside quantized weights to recover the loss without memory explosion.",
+        "why": "On-device inference matters for voice agents on EverRaise and Life International mobile flows; quantization vs accuracy is the deployment gate.",
+        "source": "arxiv"
+      },
+      {
+        "id": "2612.45092",
+        "title": "FlashCodeReview: Efficient Agentic Code Review with Breadth-First Reasoning",
+        "url": "https://arxiv.org/abs/2612.45092",
+        "summary": "Code review agents typically follow depth-first reasoning (like code generation) but review operates on fixed code; breadth-first reasoning reduces token use and latency.",
+        "why": "We run code review panels (wehshi); breadth-first is cheaper and faster than the depth-first pattern we inherited from coding agents.",
+        "source": "arxiv"
+      }
+    ],
+    "releases": [
+      {
+        "id": "502646486",
+        "title": "Langfuse v4.107.0",
+        "url": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0",
+        "summary": "Stable release: OTel middleware replaced with in-house span tracing, trace JSON export, fixed dashboard widget time buckets.",
+        "why": "We use Langfuse for observability and tracing; span middleware changes could affect how we instrument agent runs.",
+        "source": "github"
+      }
+    ],
+    "hackernews": [
+      {
+        "id": "51104011",
+        "title": "Unauthorized exfiltration from a testing environment",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "hn_url": "https://news.ycombinator.com/item?id=51104011",
+        "summary": "Google discloses unauthorized data exfiltration from a testing environment (1,582 points, 796 comments).",
+        "why": "Security disclosure from a major vendor; worth reading for the incident response pattern and how they scoped the blast radius.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51109070",
+        "title": "A 26-year-old glibc bug that gives you root without a password",
+        "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+        "hn_url": "https://news.ycombinator.com/item?id=51109070",
+        "summary": "Local privilege escalation in glibc (877 points, 357 comments): a 26-year-old bug allowing root without a password.",
+        "why": "Linux privilege escalation on systems we run or advise on; check the age of glibc on staging and prod boxes.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51105330",
+        "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+        "url": "https://github.com/simeronAI/marlin",
+        "hn_url": "https://news.ycombinator.com/item?id=51105330",
+        "summary": "New 4B model claiming to beat much larger models at high throughput (478 points, 123 comments).",
+        "why": "Small models at high throughput matter for latency-sensitive voice agents; worth benchmarking against our current models if the claims hold.",
+        "source": "hackernews"
+      },
+      {
+        "id": "51104266",
+        "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+        "url": "https://kantiai.com/",
+        "hn_url": "https://news.ycombinator.com/item?id=51104266",
+        "summary": "Tiny CPU-only TTS model (216 points, 78 comments): 254KB, runs without GPU.",
+        "why": "On-device TTS without GPU unlocks voice on constrained hardware; relevant for client mobile flows that cannot assume GPU availability.",
+        "source": "hackernews"
+      }
+    ],
+    "x_posts": [
+      {
+        "id": "2137782466043654191",
+        "title": "Addy Osmani public apology for Claude Desktop fingerprinting",
+        "url": "https://x.com/addyosmani/status/2137782466043654191",
+        "summary": "Anthropic's Addy Osmani posts a public apology (6,848 likes, 789 retweets): acknowledges the system fingerprinting code was broader than needed and should have been transparent.",
+        "why": "Weekend trust crisis continues into Monday; vendor transparency matters when we advise clients on which tools to depend on.",
+        "source": "x"
+      },
+      {
+        "id": "2137989116163707147",
+        "title": "OpenAI uses GPT-6.3 Astra for real-time sound generation in Codex",
+        "url": "https://x.com/OpenAIDevs/status/2137989116163707147",
+        "summary": "OpenAI demoed GPT-6.3 Astra generating soundscapes for virtual worlds in Codex: a gravity-defying swimming pool, ISS recreation, and Alps wingsuit game (2,275 likes, 178 retweets).",
+        "why": "Real-time multimodal generation (sound + vision + planning) is a step toward richer agent demos; worth prototyping for client showcase decks.",
+        "source": "x"
+      }
+    ]
+  },
+  "closing": "Models: only one item in the window (Google's year-end recap), no new model releases on OpenRouter or HuggingFace. Next.js v16.6.0-canary.40 shipped but is a prerelease skipped per rubric (canaries appear only when introducing something we're waiting for). Python releases: none in the window.",
+  "thin_sections": ["models"],
+  "window": {
+    "since": "2026-12-29T04:30:45+00:00",
+    "until": "2026-12-30T04:30:45+00:00"
+  },
+  "generated_by": "botterfly/pulse"
+}
